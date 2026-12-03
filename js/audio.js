@@ -8,6 +8,12 @@ window.Son = (() => {
   const bouton = document.getElementById("btn-son");
   let ctx = null, sortie = null, lecteur = null, minuteur = null;
   let actif = reglages.activeParDefaut;
+  // Volume choisi avec la jauge (retenu sur l'appareil si le navigateur le permet)
+  let volume = reglages.volume;
+  try {
+    const garde = localStorage.getItem("volume");
+    if (garde !== null && Number(garde) >= 0 && Number(garde) <= 1) volume = Number(garde);
+  } catch { /* navigation privée : on garde le volume par défaut */ }
   let abime = 0;             // 0 = parfait, 5 = complètement cassé
   let pas = 0, prochain = 0;
 
@@ -53,19 +59,18 @@ window.Son = (() => {
     if (!AC) return;
     ctx = new AC();
     sortie = ctx.createGain();
-    sortie.gain.value = reglages.volume;
+    sortie.gain.value = volume;
     sortie.connect(ctx.destination);
   }
 
   function appliquer() {
-    bouton.textContent = actif ? "🔊" : "🔇";
-    bouton.setAttribute("aria-pressed", String(!actif));
+    afficherReglage();
     if (!ctx) return;
     clearInterval(minuteur);
     if (actif && !document.hidden) {
       ctx.resume();
       if (reglages.fichier) {
-        if (!lecteur) { lecteur = new Audio(reglages.fichier); lecteur.loop = true; lecteur.volume = reglages.volume; }
+        if (!lecteur) { lecteur = new Audio(reglages.fichier); lecteur.loop = true; lecteur.volume = volume; }
         lecteur.play().catch(() => {});
       } else {
         prochain = ctx.currentTime + .1;
@@ -114,7 +119,42 @@ window.Son = (() => {
 
   function nuit() { deNuit = true; pas = 0; effet("oui"); }
 
-  bouton.addEventListener("click", () => { actif = !actif; preparer(); appliquer(); });
+  /* ---------- Bouton son et jauge de volume ---------- */
+  const panneau = document.getElementById("panneau-son");
+  const jauge = document.getElementById("volume");
+  const couper = document.getElementById("couper-son");
+  let fermeture = null;
+
+  function afficherReglage() {
+    const muet = !actif || volume === 0;
+    bouton.textContent = muet ? "🔇" : volume < .35 ? "🔉" : "🔊";
+    jauge.value = Math.round(volume * 100);
+    document.getElementById("volume-valeur").textContent = Math.round(volume * 100) + " %";
+    couper.textContent = actif ? "Couper" : "Activer";
+  }
+  function ouvrirPanneau(ouvert) {
+    panneau.hidden = !ouvert;
+    bouton.setAttribute("aria-expanded", String(ouvert));
+    clearTimeout(fermeture);
+    if (ouvert) fermeture = setTimeout(() => ouvrirPanneau(false), 6000);
+  }
+
+  bouton.addEventListener("click", () => { preparer(); ouvrirPanneau(panneau.hidden); });
+  couper.addEventListener("click", () => { actif = !actif; preparer(); appliquer(); ouvrirPanneau(true); });
+  jauge.addEventListener("input", () => {
+    volume = Number(jauge.value) / 100;
+    preparer();
+    if (sortie) sortie.gain.value = volume;
+    if (lecteur) lecteur.volume = volume;
+    try { localStorage.setItem("volume", String(volume)); } catch { /* sans importance */ }
+    if (!actif && volume > 0) { actif = true; appliquer(); }
+    afficherReglage();
+    ouvrirPanneau(true);
+  });
+  document.addEventListener("pointerdown", (e) => {
+    if (!panneau.hidden && !panneau.contains(e.target) && e.target !== bouton) ouvrirPanneau(false);
+  });
+  afficherReglage();
   document.addEventListener("visibilitychange", () => { if (ctx) appliquer(); });
 
   return { demarrer, degrader, effet, glisse, battement, nuit };

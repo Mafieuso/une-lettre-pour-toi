@@ -49,6 +49,21 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   box-shadow: 0 4px 14px rgba(90,20,40,.18); font-size: 20px;
 }
 
+/* Jauge de volume (s'ouvre avec le bouton son) */
+#panneau-son {
+  position: fixed; z-index: 80;
+  top: calc(66px + env(safe-area-inset-top)); right: 12px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 40px;
+  background: rgba(255,255,255,.95); color: #5a2a35;
+  box-shadow: 0 8px 24px rgba(60,10,30,.28);
+  font: 600 .85rem "Segoe UI", system-ui, sans-serif;
+  animation: apparition .25s ease both;
+}
+#volume { width: min(150px, 38vw); height: 30px; accent-color: #c4304f; cursor: pointer; }
+#volume-valeur { min-width: 3.2em; text-align: right; }
+#couper-son { padding: 6px 12px; border-radius: 20px; background: #f8e3e7; color: #a3162f; font-weight: 600; }
+
 /* ============ Scènes ============ */
 .scene { display: none; }
 .scene.active {
