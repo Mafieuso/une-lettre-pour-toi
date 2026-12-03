@@ -1,0 +1,133 @@
+/* =====================================================================
+   DÉGRADATION PROGRESSIVE
+   body.niv-1 ... body.niv-5 sont ajoutées par js/refus.js
+   --tremblement (px) et --glitch (0 à 1) viennent de js/config.js
+   ===================================================================== */
+:root { --tremblement: 0px; --glitch: 0; }
+
+#reaction { width: min(640px, 100%); text-align: center; margin-top: 0; }
+#reaction:not(.visible) { display: none; }
+#reaction.visible { margin-top: 40px; animation: surgit .6s cubic-bezier(.3,1.8,.5,1) both; }
+@keyframes surgit { from { opacity: 0; scale: .5; } }
+#reaction h2 {
+  display: inline-block; padding: 8px 18px; border-radius: 12px;
+  background: var(--papier); color: var(--accent);
+  font-size: clamp(1.45rem, 6vw, 2.2rem); line-height: 1.2;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,.35);
+}
+#reaction p {
+  display: table; margin: 10px auto 0; padding: 4px 14px; max-width: 100%;
+  border-radius: 10px; background: color-mix(in srgb, var(--papier) 88%, transparent);
+  font-size: 1.25rem; font-style: italic;
+}
+
+/* ---------- Niveau 1 : le doute ---------- */
+.niv-1 .papier { rotate: -1deg; filter: saturate(.8); }
+body[class*="niv-"] .papier { transition: rotate .7s cubic-bezier(.3,2,.5,1), filter .8s, translate .5s; }
+
+/* ---------- Niveau 2 : la tristesse ---------- */
+.niv-2 .papier { rotate: 1.6deg; filter: saturate(.55) brightness(.97); }
+.fissure { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; }
+.fissure { clip-path: inset(0 0 100% 0); transition: clip-path 1.4s ease; }
+.fissure path { stroke: rgba(70,25,45,.55); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.fissure path:not(:first-child) { opacity: 0; }
+.niv-2 .fissure { clip-path: inset(0 0 78% 0); }
+.niv-3 .fissure { clip-path: inset(0 0 48% 0); }
+.niv-4 .fissure, .niv-5 .fissure { clip-path: inset(0); }
+.niv-4 .fissure path, .niv-5 .fissure path { opacity: 1; stroke-width: 2.2; }
+.niv-2 .mini-sceau, .niv-3 .mini-sceau { filter: grayscale(.6); rotate: 20deg; }
+.niv-4 .mini-sceau, .niv-5 .mini-sceau { filter: grayscale(.9); translate: 20px 60px; rotate: 110deg; }
+.mini-sceau { transition: translate 1s cubic-bezier(.5,0,.8,.5), rotate 1s, filter 1s; }
+
+/* ---------- Tremblements (niveaux 2+) ---------- */
+body[class*="niv-"] #zone-lettre, body[class*="niv-"] #reaction.visible h2 { animation: tremble .45s steps(2) infinite; }
+body.niv-1 #zone-lettre, body.niv-1 #reaction.visible h2 { animation: none; }
+@keyframes tremble {
+  0%   { transform: translate(0,0); }
+  25%  { transform: translate(var(--tremblement), calc(var(--tremblement) * -.5)); }
+  50%  { transform: translate(calc(var(--tremblement) * -1), calc(var(--tremblement) * .4)); }
+  75%  { transform: translate(calc(var(--tremblement) * .5), var(--tremblement)); }
+  100% { transform: translate(0,0); }
+}
+.choc { animation: choc .55s ease !important; }
+@keyframes choc { 20% { translate: -14px 4px; } 40% { translate: 12px -4px; } 60% { translate: -8px 2px; } 80% { translate: 4px 0; } }
+
+/* ---------- Niveaux 3+ : le bug ---------- */
+.niv-3 .papier { rotate: -2.4deg; filter: saturate(.7) contrast(1.05); }
+.niv-4 .papier { rotate: 3.5deg; translate: -6px 0; filter: contrast(1.15) hue-rotate(-12deg); }
+.niv-5 .papier { rotate: -5.5deg; translate: 8px 6px; filter: contrast(1.3) saturate(1.5); clip-path: polygon(0 0,100% 0,100% 33%,96% 35%,100% 38%,100% 100%,62% 100%,58% 97%,52% 100%,0 100%,0 64%,4% 61%,0 57%); }
+
+.niv-3 .salutation, .niv-4 .salutation, .niv-5 .salutation,
+.niv-3 #reaction h2, .niv-4 #reaction h2, .niv-5 #reaction h2 { animation: rgb 1.1s steps(1) infinite; }
+@keyframes rgb {
+  0%   { text-shadow: calc(var(--glitch) *  4px) 0 #ff0059, calc(var(--glitch) * -4px) 0 #00e5ff; }
+  30%  { text-shadow: calc(var(--glitch) * -6px) 1px #ff0059, calc(var(--glitch) *  6px) 0 #00e5ff; }
+  60%  { text-shadow: calc(var(--glitch) *  2px) -2px #ff0059, calc(var(--glitch) * -2px) 2px #00e5ff; translate: calc(var(--glitch) * 5px) 0; }
+  80%  { text-shadow: none; translate: 0 0; }
+}
+.niv-4 #corps p:nth-child(even), .niv-5 #corps p:nth-child(even) { animation: tranche 2.6s steps(1) infinite; }
+.niv-5 #corps p:nth-child(odd) { animation: tranche 1.9s steps(1) infinite reverse; }
+@keyframes tranche {
+  0%, 100% { translate: 0 0; }
+  42% { translate: calc(var(--glitch) * 18px) 0; clip-path: inset(0 0 45% 0); text-shadow: -3px 0 #ff0059; }
+  46% { translate: calc(var(--glitch) * -14px) 0; clip-path: inset(40% 0 0 0); text-shadow: 3px 0 #00e5ff; }
+  50% { translate: 0 0; clip-path: none; }
+}
+.mot.casse { translate: var(--dx) var(--dy); rotate: var(--rot); color: var(--accent); }
+.mot.bug { font-family: monospace; background: #12002b; color: #ff3d81; }
+
+#fx-glitch { z-index: 30; mix-blend-mode: screen; opacity: calc(var(--glitch) * .85); }
+#lignes {
+  position: fixed; inset: 0; z-index: 31; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 4px);
+  opacity: var(--glitch); transition: opacity .8s;
+}
+.niv-5 #lignes { animation: defile 6s linear infinite; }
+@keyframes defile { to { background-position: 0 400px; } }
+#ecran-casse { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 32; pointer-events: none; fill: none; opacity: 0; transition: opacity .3s; }
+#ecran-casse path { stroke: rgba(255,255,255,.55); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.niv-4 #ecran-casse { opacity: .55; }
+.niv-5 #ecran-casse { opacity: 1; }
+body.niv-5::before { animation: teinte 5s linear infinite; }
+@keyframes teinte { 50% { filter: hue-rotate(55deg); } 78% { filter: hue-rotate(-40deg); } }
+.niv-4 #btn-son, .niv-5 #btn-son { rotate: 14deg; }
+.niv-3 .ornement, .niv-4 .ornement, .niv-5 .ornement { rotate: 180deg; }
+.niv-5 .signature { rotate: 11deg; translate: -30px 12px; }
+.niv-5 .date { rotate: -8deg; translate: -40px -6px; }
+
+/* ---------- Le bouton NON ---------- */
+.niv-2 #btn-non:not(.fugitif) { translate: 34px 0; }
+.niv-3 #btn-non:not(.fugitif) { animation: esquive 1.7s ease-in-out infinite; }
+@keyframes esquive { 25% { translate: -70px 0; } 75% { translate: 70px 4px; } }
+#btn-non.fugitif { position: fixed; z-index: 70; white-space: nowrap; min-height: 26px; min-width: 40px; background: rgba(255,255,255,.85); }
+#btn-non.fatigue { background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.35); animation: souffle 1s ease-in-out infinite; }
+@keyframes souffle { 50% { scale: 1.1; } }
+.fantome { display: block; }
+
+/* ---------- Fausses fenêtres d'erreur ---------- */
+#fenetres { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.fenetre {
+  position: absolute; width: min(250px, 66vw); pointer-events: auto;
+  font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; color: #170a22;
+  background: #e8e2ea; border: 2px solid; border-color: #fff #4b3b57 #4b3b57 #fff;
+  box-shadow: 6px 6px 0 rgba(255,0,90,.45);
+  animation: surgit .35s cubic-bezier(.3,1.8,.5,1) both;
+}
+.fenetre header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 4px 4px 8px; color: #fff; font-weight: 700; background: linear-gradient(90deg, #3a0a7a, #e0245e); }
+.fenetre header button { width: 24px; height: 22px; background: #e8e2ea; color: #000; font-weight: 700; }
+.fenetre p { padding: 14px 12px; }
+.fenetre .ok { display: block; margin: 0 auto 10px; padding: 3px 26px; border: 2px solid; border-color: #fff #4b3b57 #4b3b57 #fff; }
+
+/* ---------- Écran bleu (niveau 5) ---------- */
+#ecran-bleu { position: fixed; inset: 0; z-index: 85; pointer-events: none; display: none; place-items: center; padding: 28px; background: #1226b5; color: #fff; font-family: "Segoe UI", system-ui, sans-serif; }
+#ecran-bleu.actif { display: grid; animation: bleu 2.2s ease forwards; }
+@keyframes bleu { 0%, 78% { opacity: 1; } 100% { opacity: 0; } }
+#ecran-bleu span { font-size: 6rem; display: block; }
+#ecran-bleu p { font-size: 1.3rem; margin: 12px 0 22px; }
+
+/* Confort : on calme les mouvements si le système le demande */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-iteration-count: 1 !important; animation-duration: .01s !important; }
+  #ecran-bleu.actif { animation-duration: 1.6s !important; }
+  #fx-glitch { display: none; }
+}

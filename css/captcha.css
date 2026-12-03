@@ -1,0 +1,16 @@
+/* Styles du faux CAPTCHA. Ajoute ici les styles de tes futurs CAPTCHA. */
+.captcha { text-align: left; font-family: "Segoe UI", system-ui, sans-serif; }
+.captcha-entete { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid rgba(120,60,80,.18); }
+.captcha-logo { font-size: 1.5rem; white-space: nowrap; }
+.captcha-entete small { display: block; opacity: .65; font-size: .75rem; }
+#captcha-progression { display: flex; gap: 8px; list-style: none; margin: 16px 0 20px; }
+#captcha-progression li { flex: 1; height: 7px; border-radius: 10px; background: rgba(196,48,79,.18); transition: background .5s; }
+#captcha-progression li.fait { background: var(--accent); }
+#captcha-progression li.courant { background: linear-gradient(90deg, var(--accent) 50%, rgba(196,48,79,.18) 50%); }
+.captcha h2 { font-size: 1.3rem; }
+#captcha-consigne { opacity: .8; margin-bottom: 18px; }
+#captcha-contenu { animation: apparition .5s ease both; }
+
+.emplacement { padding: 28px 16px; text-align: center; border: 2px dashed rgba(196,48,79,.4); border-radius: 14px; background: rgba(255,255,255,.5); }
+.emplacement span { display: block; font-size: 2.4rem; margin-bottom: 8px; }
+.captcha-valider { display: block; margin: 18px 0 0 auto; padding: 11px 26px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; }
