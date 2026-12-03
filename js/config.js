@@ -345,7 +345,14 @@ window.CONFIG = {
         ],
         tourBot: ["Je consulte ma carte... elle est à l'envers.", "Mon monocle me dit : ICI !", "Stratégie secrète n°12 : au pif.", "*lèche le dé* Hmm, goût victoire.", "Attends, c'est quoi déjà les règles ?"],
         botDetruit: ["Oh ! J'ai cassé un truc ? C'était totalement voulu !", "BOUM ! Napo-quoi ? Poro-léon !"],
-        elleDetruit: ["MON DÉ ! Il avait une famille !", "C'est de la triche ! ...C'est quoi, la triche ?", "Ma langue en tombe. Enfin, plus que d'habitude."],
+        // Quand elle casse ses dés (coup d'épée)
+        blesse: [
+          "AÏEUUUH ! Mon beau manteau d'amiral !",
+          "Touché ! Je coule ! Les femmes et les croquettes d'abord !",
+          "OUILLE ! Pas la langue, j'en ai besoin pour réfléchir !",
+          "Mon monocle ! J'y vois en double... deux fois plus de toi, au secours !",
+          "Je suis blessé... il me faut un câlin et trois croquettes, vite !"
+        ],
         perdu: "VICTOIRE ! Je réclame une croquette ! Allez, encore une fois, j'adore gagner.",
         egalite: "Égalité ? On partage la croquette alors... non. On rejoue.",
         defaite: [
@@ -363,7 +370,13 @@ window.CONFIG = {
         ],
         tourBot: ["Calcul en cours... miel + miel = beaucoup de miel.", "Bzz bzz. C'est de la haute précision.", "Observe le coup de l'abeille !", "Je réfléchis. Ne regarde pas mes antennes."],
         botDetruit: ["PIQUÉ ! Bzzz !", "Calculé. Au millimètre. À l'aile près."],
-        elleDetruit: ["Hé ! J'avais mis du miel dessus !", "Bzzz... tu lis les règles aussi ?!"],
+        blesse: [
+          "BZZAÏE ! Mon aile ! Elle était toute neuve !",
+          "Hé ! On n'attaque pas une abeille, c'est une espèce protégée !",
+          "OUCH ! J'ai perdu une rayure !",
+          "Mon antenne ! Je ne capte plus la ruche !",
+          "Je saigne... ah non, c'est du miel. Ça fait quand même mal !"
+        ],
         raté: ["Oups, mon dard a glissé !", "Zut, j'ai confondu le 3 et le 8. Il n'y a pas de 8 ? Raison de plus."],
         perdu: "La ruche triomphe ! Bzz bzz ! Tu veux réessayer ? C'est gratuit.",
         egalite: "Match nul ?! Ça ne se vend pas, le miel nul. Rebelote.",

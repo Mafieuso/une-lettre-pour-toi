@@ -65,6 +65,22 @@ body.enfer::before { background: radial-gradient(ellipse at 50% 20%, #4a0711 0%,
 @keyframes entree { from { transform: scale(1.7); opacity: 0; } }
 @keyframes aura { 50% { filter: contrast(1.15) saturate(1.35) drop-shadow(0 0 12px #ff5a2b) drop-shadow(0 0 42px #ff0026); transform: translateY(1.2%); } }
 #maitre.vaincu-doux img { animation: respire 4s ease-in-out infinite; filter: drop-shadow(0 0 16px #ffb3c1); }
+/* Le coup d'épée sur le sbire */
+#entaille { position: absolute; left: 50%; bottom: 60.7%; width: 34%; height: 39%; translate: -50% 0; z-index: 2; pointer-events: none; }
+#entaille i { position: absolute; left: -12%; top: 50%; width: 124%; height: 9px; rotate: var(--angle); border-radius: 50%; background: linear-gradient(90deg, transparent, #fff 35% 65%, transparent); box-shadow: 0 0 10px 3px #ff2b3d, 0 0 26px 8px rgba(255,30,50,.6); opacity: 0; animation: entaille .75s cubic-bezier(.2,.9,.2,1) both; }
+@keyframes entaille { 0% { opacity: 1; clip-path: inset(-30px 100% -30px 0); } 22% { opacity: 1; clip-path: inset(-30px 0 -30px 0); scale: 1 1.5; } 100% { opacity: 0; clip-path: inset(-30px 0 -30px 0); scale: 1.08 .15; } }
+#entaille b { position: absolute; left: 50%; top: 38%; translate: -50% 0; white-space: nowrap; font-family: "VT323", monospace; font-size: 1.7rem; font-weight: 400; color: #fff; text-shadow: 0 0 4px #000, 2px 2px 0 #c4001d, -2px -2px 0 #c4001d; animation: degats 1.2s ease-out both; }
+@keyframes degats { 0% { opacity: 0; scale: 2.4; } 15% { opacity: 1; scale: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px); } }
+#sbire.blesse img { animation: blesse .75s ease both; }
+@keyframes blesse {
+  0%, 100% { transform: none; filter: none; }
+  12% { transform: translate(-9%, 3%) rotate(-9deg); filter: brightness(2.6) saturate(0); }
+  28% { transform: translate(8%, 1%) rotate(7deg); filter: sepia(1) saturate(7) hue-rotate(-45deg); }
+  46% { transform: translate(-5%, 2%) rotate(-4deg); filter: none; }
+  62% { transform: translate(4%, 0) rotate(3deg); filter: sepia(1) saturate(5) hue-rotate(-45deg); }
+  80% { transform: translate(-2%, 0); }
+}
+
 #sbire.vaincu { translate: 120% 40%; scale: .4; opacity: 0; transition-duration: 1.4s; transition-delay: .2s; rotate: 200deg; }
 #sbire { transition: translate .8s, scale .8s, opacity .8s, rotate 1.4s; }
 
@@ -163,13 +179,35 @@ body.enfer::before { background: radial-gradient(ellipse at 50% 20%, #4a0711 0%,
 #victoire p { font-size: 1.2rem; margin-bottom: 18px; }
 #victoire-retour { padding: 13px 26px; border-radius: 100px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #ee6d87, #a3162f); }
 
-/* Grand écran : la table à gauche, la partie à droite */
-@media (min-width: 1000px) {
-  #scene-boss.active.en-combat { flex-direction: row; justify-content: center; align-items: center; gap: 22px; padding: 16px; }
-  .en-combat .arene-gauche { width: min(680px, 58vw); }
+/* Ordinateur : tout prend la place disponible.
+   0.453 = hauteur du décor pour 1 de largeur ; --reserve = place de la boîte de dialogue. */
+@media (min-width: 1000px) and (min-height: 540px) {
+  #scene-boss.active { --reserve: 230px; padding: 0 16px 16px; gap: 14px; }
+  .arene-gauche { gap: 14px; width: min(1500px, 100%, calc((100vh - var(--reserve)) / .453)); }
+  .arene-vue { --largeur: 100%; border-radius: 0 0 18px 18px; }
+  .en-combat .arene-vue { --largeur: 100%; }
+  #dialogue, .en-combat #dialogue { width: 100%; min-height: 150px; padding: 16px 26px 24px; font-size: clamp(1.7rem, 2.1vw, 2.3rem); border-width: 5px; }
+  #dialogue-nom { font-size: .8em; }
+  #plaque { min-width: 300px; bottom: 14px; }
+  #plaque strong { font-size: 2.6rem; }
+  #plaque small { font-size: 1.4rem; }
+  .final #plaque strong { font-size: 3.8rem; }
+  #entaille b { font-size: 3.4rem; }
+  #entaille i { height: 14px; }
+  #victoire { width: min(640px, 100%); font-size: 1.25rem; }
+
+  /* En combat : la table à gauche, la partie à droite, agrandie */
+  #scene-boss.active.en-combat { --zoom: 1.12; flex-direction: row; justify-content: center; align-items: center; gap: 24px; padding: 14px; }
+  .en-combat .arene-gauche { flex: 0 1 auto; width: min(calc(100vw - 400px * var(--zoom) - 70px), calc((100vh - var(--reserve)) / .453)); }
+  .en-combat #arene-jeu { flex: none; width: 400px; zoom: var(--zoom); }
 }
+@media (min-width: 1000px) and (min-height: 640px) { #scene-boss.active.en-combat { --zoom: 1.22; } }
+@media (min-width: 1200px) and (min-height: 740px) { #scene-boss.active.en-combat { --zoom: 1.4; } }
+@media (min-width: 1400px) and (min-height: 860px) { #scene-boss.active.en-combat { --zoom: 1.65; } }
+@media (min-width: 1800px) and (min-height: 960px) { #scene-boss.active.en-combat { --zoom: 1.85; } }
+@media (min-width: 2300px) and (min-height: 1200px) { #scene-boss.active.en-combat { --zoom: 2.3; } }
 
 @media (prefers-reduced-motion: reduce) {
-  #scene-boss.secousse, body.bascule .scene.active, .combattant img, .arene-plateau, .arene-plateau * { animation: none !important; }
+  #entaille i, #scene-boss.secousse, body.bascule .scene.active, .combattant img, .arene-plateau, .arene-plateau * { animation: none !important; }
   #voile.eclair { animation: none; }
 }

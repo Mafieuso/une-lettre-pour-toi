@@ -195,5 +195,24 @@ window.Son = (() => {
   afficherReglage();
   document.addEventListener("visibilitychange", () => { if (ctx) appliquer(); });
 
-  return { demarrer, degrader, effet, glisse, battement, nuit, ambiance, voix, choc };
+  /* Coup d'épée : un sifflement puis l'impact (un par dé cassé) */
+  function lame(nombre = 1) {
+    if (!ctx || !actif || !window.CONFIG.animations.effetsSonores) return;
+    const bruit = ctx.createBuffer(1, ctx.sampleRate * .22, ctx.sampleRate);
+    const d = bruit.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / d.length);
+    for (let k = 0; k < Math.min(nombre, 3); k++) {
+      const t = ctx.currentTime + k * .16;
+      const source = ctx.createBufferSource(), filtre = ctx.createBiquadFilter(), g = ctx.createGain();
+      source.buffer = bruit;
+      filtre.type = "bandpass"; filtre.Q.value = 2.5;
+      filtre.frequency.setValueAtTime(900, t); filtre.frequency.exponentialRampToValueAtTime(7000, t + .18);
+      g.gain.value = .9;
+      source.connect(filtre).connect(g).connect(sortie);
+      source.start(t);
+      note(110, t + .12, .18, .4); note(1900, t + .11, .25, .05, "triangle");
+    }
+  }
+
+  return { demarrer, degrader, effet, glisse, battement, nuit, ambiance, voix, choc, lame };
 })();

@@ -42,7 +42,7 @@
   function monter(zone, etape, reussir, o) {
     let plateaux, tirage = 0, etat = "debut", defaites = 0;
     const libelles = etape.boutons || { commencer: "Commencer 🎲", lancer: "Lancer le dé 🎲", revanche: "Revanche 🎲" };
-    const signaler = (nom) => etape.evenement && etape.evenement(nom, defaites);
+    const signaler = (nom, nombre) => etape.evenement && etape.evenement(nom, defaites, nombre);
 
     function camp(nom, qui) {
       const boite = creer("div", "camp camp-" + qui);
@@ -148,7 +148,7 @@
         if (plateaux[qui][i].filter((v) => v === tirage).length > 1) signaler(qui === "moi" ? "doubleElle" : "doubleBot");
         return o.plusTard(ensuite, 450);
       }
-      signaler(qui === "moi" ? "elleDetruit" : "botDetruit");
+      signaler(qui === "moi" ? "elleDetruit" : "botDetruit", detruits);
 
       // les dés identiques d'en face explosent
       camps[autre].colonnes[i].cases.querySelectorAll(".de").forEach((d, k) => {

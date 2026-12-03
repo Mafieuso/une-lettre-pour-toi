@@ -247,6 +247,25 @@ window.Boss = (() => {
     });
   }
 
+  /* Elle casse un dé du sbire : il prend un coup d'épée */
+  function trancher(nombre = 1) {
+    const zone = $("entaille");
+    zone.replaceChildren(...Array.from({ length: Math.min(nombre, 3) }, (_, i) => {
+      const coup = document.createElement("i");
+      coup.style.setProperty("--angle", [-38, 34, -6][i] + "deg");
+      coup.style.animationDelay = coup.style.transitionDelay = i * .16 + "s";
+      return coup;
+    }));
+    const degats = document.createElement("b");
+    degats.textContent = nombre > 1 ? `CRITIQUE ×${nombre} !` : "TOUCHÉ !";
+    zone.append(degats);
+    sbire.classList.remove("surgit", "blesse"); void sbire.offsetWidth;
+    sbire.classList.add("blesse");
+    window.Son.lame(nombre);
+    secouer();
+    setTimeout(() => { zone.replaceChildren(); sbire.classList.remove("blesse"); }, 1200);
+  }
+
   async function affronterSbire(s) {
     const qui = { nom: s.nom, voix: s.voix };
     maitre.classList.add("retrait");
@@ -258,7 +277,7 @@ window.Boss = (() => {
     nommer(s.nom, s.titre);
     await Dialogue.raconter(s.intro, qui);
 
-    let tours = 0;
+    let tours = 0, coups = 0, sonne = false;
     await combattre({
       nomBot: s.nom,
       gagne: `Tu as battu ${s.nom} !`,
@@ -272,11 +291,17 @@ window.Boss = (() => {
         if (s["raté"] && choix !== classement[0] && Math.random() < .7) Dialogue.lancer(auHasard(s["raté"]), qui);
         return choix;
       },
-      evenement(nom) {
+      evenement(nom, defaites, nombre) {
+        if (nom === "elleDetruit") {
+          trancher(nombre);
+          sonne = true;                 // son cri de douleur reste affiché pendant son tour
+          return Dialogue.lancer(s.blesse[coups++ % s.blesse.length], qui, true);
+        }
+        if (nom === "tourBot" && sonne) { sonne = false; return; }
         if (nom === "debut") return Dialogue.lancer("À toi de jouer !", qui, true);
         if (nom === "perdu" || nom === "egalite") return Dialogue.lancer(s[nom], qui, true);
         if (nom === "gagne") return Dialogue.lancer(s.defaite[0], qui, true);
-        if (nom === "botDetruit" || nom === "elleDetruit") return Dialogue.lancer(auHasard(s[nom]), qui);
+        if (nom === "botDetruit") return Dialogue.lancer(auHasard(s[nom]), qui);
         if (nom === "tourBot" && tours++ % 2 === 0) Dialogue.lancer(auHasard(s.tourBot), qui);
       }
     });
