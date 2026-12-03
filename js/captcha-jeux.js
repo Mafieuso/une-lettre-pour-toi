@@ -1,6 +1,6 @@
 /* =====================================================================
-   Les mini-jeux : puzzle cœur, mot déformé, duel contre le robot,
-   paires, cadenas et scanner du cœur.
+   Les mini-jeux : puzzle cœur, mot déformé,
+   paires, cadenas et scanner du cœur. (Osselets : js/osselets.js)
    ===================================================================== */
 (() => {
   const { creer, bouton, melanger, message } = window.Captcha.outils;
@@ -144,70 +144,6 @@
     }
     valider.addEventListener("click", verifier);
     champ.addEventListener("keydown", (e) => { if (e.key === "Enter") verifier(); });
-  });
-
-  /* ---------- Duel : attraper les cœurs avant le robot ---------- */
-  ajouter("duel", (zone, etape, reussir, o) => {
-    const score = creer("div", "duel-score");
-    const arene = creer("div", "arene");
-    const robot = creer("span", "duel-robot", "🤖");
-    const jouer = bouton("captcha-valider duel-jouer", "Jouer ▶");
-    const retour = message();
-    arene.append(robot, jouer);
-    zone.append(score, arene, retour);
-
-    let toi = 0, lui = 0, delai = etape.vitesseRobot, coeur = null, manche = 0;
-    const afficher = () => (score.textContent = `Toi ${toi}  —  ${lui} Robot   (premier à ${etape.points})`);
-    afficher();
-
-    function nouvelleManche() {
-      const m = ++manche;
-      const x = hasard(8, 82), y = hasard(8, 78);
-      coeur = bouton("duel-coeur", "💖");
-      coeur.setAttribute("aria-label", "Attraper le cœur");
-      coeur.style.left = x + "%"; coeur.style.top = y + "%";
-      arene.append(coeur);
-      const duree = delai * hasard(.85, 1.2);
-      robot.style.transitionDuration = duree + "ms";
-      robot.style.left = x + "%"; robot.style.top = y + "%";
-      const prendre = (e) => { e.preventDefault(); if (m === manche) point(true); };
-      coeur.addEventListener("pointerdown", prendre);
-      coeur.addEventListener("click", prendre);
-      o.plusTard(() => { if (m === manche) point(false); }, duree);
-    }
-
-    function point(pourToi) {
-      manche++;
-      const r = coeur.getBoundingClientRect();
-      coeur.remove();
-      if (pourToi) {
-        toi++; window.Son.glisse(50 + toi * 10, true);
-        window.Effets.explosion(r.left + r.width / 2, r.top + r.height / 2, 18);
-        // le robot recule, tout étonné
-        robot.style.transitionDuration = "300ms";
-        robot.style.left = hasard(5, 85) + "%"; robot.style.top = hasard(5, 80) + "%";
-      } else { lui++; window.Son.effet("refus"); }
-      afficher();
-      if (toi >= etape.points) {
-        retour.textContent = etape.gagne; robot.textContent = "😵"; window.Son.effet("oui");
-        return o.plusTard(reussir, 2600);
-      }
-      if (lui >= etape.points) {
-        delai += etape.bonus;
-        retour.textContent = etape.perdu;
-        jouer.textContent = "Revanche ▶"; jouer.hidden = false;
-        return;
-      }
-      retour.textContent = pourToi ? "Attrapé ! 🥰" : "Le robot l'a eu... le prochain est pour toi !";
-      o.plusTard(nouvelleManche, 750);
-    }
-
-    jouer.addEventListener("click", () => {
-      toi = lui = 0; afficher(); jouer.hidden = true;
-      retour.textContent = "Prête ?";
-      o.plusTard(nouvelleManche, 800);
-    });
-    o.aIndice(() => { delai += 150; });
   });
 
   /* ---------- Jeu de paires ---------- */

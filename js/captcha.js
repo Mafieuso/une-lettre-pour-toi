@@ -1,6 +1,6 @@
 /* =====================================================================
    Faux CAPTCHA — moteur + vérifications 1, 2, 3 et 5.
-   Les jeux (puzzle, mot, duel, paires, code, scanner) sont dans
+   Les jeux (puzzle, mot, paires, code, scanner) sont dans
    js/captcha-jeux.js.
 
    Ajouter un type :

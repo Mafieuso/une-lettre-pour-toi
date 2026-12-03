@@ -235,16 +235,17 @@ window.CONFIG = {
       bravo: "Oui ! C'est exactement ce que je ressens.",
       indice: "Ça commence par A, et c'est ce que je ressens pour toi."
     },
-    /* 7 — Duel contre un robot */
+    /* 7 — Les osselets contre le bot */
     {
-      type: "duel",
-      consigne: "Attrape les cœurs avant le robot !",
-      points: 5,                 // premier à 5
-      vitesseRobot: 1500,        // temps (ms) que met le robot ; plus grand = plus facile
-      bonus: 450,                // le robot ralentit d'autant après chaque défaite
-      gagne: "Tu as battu le robot ! Mon cœur est à toi 🏆",
-      perdu: "Le robot a eu de la chance... il fatigue, réessaie, tu vas y arriver 💪",
-      indice: "Touche le cœur dès qu'il apparaît, n'attends pas !"
+      type: "osselets",
+      consigne: "Bats-moi aux osselets pour passer !",
+      nomBot: "🤖 Le bot de ton amour",
+      nomJoueur: "👑 Toi",
+      regles: "Chacun son tour. Deux dés pareils dans une colonne rapportent bien plus, et détruisent ceux d'en face !",
+      gagne: "Tu m'as battu ! Passe, ma reine 👑",
+      perdu: "J'ai gagné cette fois 😏 Mais je t'aime assez pour te laisser une revanche.",
+      egalite: "Égalité ! Même aux dés, on est faits l'un pour l'autre. On rejoue ?",
+      indice: "Mets les mêmes chiffres dans la même colonne, et vise ceux de ma colonne d'en face 🎯"
     },
     /* 8 — Jeu de paires (proposition) */
     {

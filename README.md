@@ -38,7 +38,8 @@ js/config.js        ✏️ tes textes et réglages
 js/app.js           enchaînement des écrans
 js/refus.js         chaos progressif et bouton fugitif
 js/captcha.js       moteur des CAPTCHA et questions
-js/captcha-jeux.js  puzzle, mot, duel, paires, cadenas, scanner
+js/captcha-jeux.js  puzzle, mot, paires, cadenas, scanner
+js/osselets.js      jeu de dés contre le bot
 js/lune.js          montée vers la Lune
 css/lune.css        ambiance de nuit
 js/effects.js       pétales, cœurs, pluie, glitch
