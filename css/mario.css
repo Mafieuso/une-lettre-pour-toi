@@ -89,10 +89,12 @@ body.mario #fx-glitch { display: none; }
 #mario-dialogue[data-qui="princesse"] { border-color: #ff9ac1; }
 #mario-dialogue[data-qui="princesse"] #mario-nom { color: #ff9ac1; }
 
-#mario-fin { position: absolute; z-index: 5; left: 50%; top: 42%; translate: -50% -50%; width: min(540px, calc(100% - 28px)); padding: 28px 20px; text-align: center; background: rgba(20,5,25,.92); border: 4px solid #ffe14a; border-radius: 12px; animation: surgit .8s cubic-bezier(.3,1.8,.5,1) both; }
+#mario-fin { position: absolute; z-index: 5; max-height: calc(100% - 12px); overflow-y: auto; left: 50%; top: 50%; translate: -50% -50%; width: min(540px, calc(100% - 28px)); padding: 28px 20px; text-align: center; background: rgba(20,5,25,.92); border: 4px solid #ffe14a; border-radius: 12px; animation: surgit .8s cubic-bezier(.3,1.8,.5,1) both; }
 #mario-fin-titre { margin-bottom: 18px; font-size: 1.2rem; line-height: 1.7; font-weight: 400; color: #ffe14a; }
 #mario-fin-texte { margin-bottom: 24px; font-size: .7rem; line-height: 2.1; }
-#mario-retour { font-family: inherit; font-size: .75rem; line-height: 1.5; padding: 16px 24px; color: #fff; background: #e0302a; border: 4px solid #fff; box-shadow: 0 6px 0 #6d0f0c; text-shadow: 2px 2px 0 #6d0f0c; animation: pouls 1.6s ease-in-out infinite; }
+#mario-finale, #mario-retour { display: block; width: min(380px, 100%); margin: 0 auto; }
+#mario-finale { margin-bottom: 18px; font-family: inherit; font-size: .85rem; line-height: 1.5; padding: 18px 24px; color: #3a1400; background: linear-gradient(#ffe97a, #ffb81f); border: 4px solid #fff; box-shadow: 0 6px 0 #8a4b00; animation: pouls 1.3s ease-in-out infinite; }
+#mario-retour { font-family: inherit; font-size: .75rem; line-height: 1.5; padding: 16px 24px; color: #fff; background: #e0302a; border: 4px solid #fff; box-shadow: 0 6px 0 #6d0f0c; text-shadow: 2px 2px 0 #6d0f0c; }
 
 /* ----- Grand écran ----- */
 @media (min-width: 900px) and (min-height: 540px) {
@@ -143,5 +145,10 @@ body.mario #fx-glitch { display: none; }
   .mario-choix { padding: 8px 26px; font-size: .62rem; }
   .titre-poro { height: 40vh; }
   #pause-titre { font-size: 1rem; }
+  #mario-fin { padding: 10px; }
+  #mario-fin-titre { margin-bottom: 6px; font-size: .9rem; }
+  #mario-fin-texte { margin-bottom: 8px; font-size: .55rem; line-height: 1.7; }
+  #mario-finale, #mario-retour { padding: 8px; font-size: .6rem; }
+  #mario-finale { margin-bottom: 10px; }
   #pause-aide { display: none; }
 }

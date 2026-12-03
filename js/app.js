@@ -187,5 +187,6 @@
   if (ecran === "lune") window.Lune.monter(montrer);
   if (ecran === "final") terminer();
   if (ecran === "boss") window.Boss.arriver(montrer, Number(adresse.get("n")) || 0);
+  if (ecran === "grandfinale") window.Finale.entrer(montrer);
   if (ecran === "mario") window.Mario.essayer(montrer, Number(adresse.get("n")) || 1);
 })();

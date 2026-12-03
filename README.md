@@ -20,6 +20,7 @@ Tout se modifie dans **`js/config.js`** :
 | le boss final et ses répliques     | `boss`                            |
 | le passage secret (signature)      | `passage`                         |
 | le mini-jeu de plateforme          | `mario`                           |
+| la grande finale                   | `grandFinale`                     |
 | la musique et les animations       | `musique`, `animations`           |
 
 Pour utiliser ta propre musique : mets le fichier dans `assets/musique.mp3`
@@ -29,7 +30,7 @@ puis écris `fichier: "assets/musique.mp3"`.
 
 Double-clique sur `index.html`. Raccourcis à ajouter à l'adresse : `?ecran=lettre`,
 `?ecran=captcha&n=4` (CAPTCHA n°4), `?ecran=final`, `?ecran=lune`,
-`?ecran=boss` (`&n=1` Poroléon, `&n=2` Porobeil, `&n=3` le Maître, `&n=4` la fin), `?ecran=mario` (`&n=2` le château).
+`?ecran=boss` (`&n=1` Poroléon, `&n=2` Porobeil, `&n=3` le Maître, `&n=4` la fin), `?ecran=mario` (`&n=2` le château), `?ecran=grandfinale`.
 
 ## Organisation
 
@@ -47,6 +48,7 @@ js/osselets.js      jeu de dés contre le bot
 js/lune.js          montée vers la Lune
 js/boss.js          boss final : mises en garde, dialogues, combats
 js/mario.js         mini-jeu de plateforme et château
+js/finale.js        la grande finale animée (css/finale.css)
 css/mario.css       habillage du mini-jeu
 css/boss.css        ambiance de l'arène
 assets/             images de l'arène et des personnages

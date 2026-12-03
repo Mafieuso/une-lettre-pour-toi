@@ -575,7 +575,8 @@ window.Mario = (() => {
       raconter(M.retrouvailles).then(() => {
         etapeFin = "fini"; fige = false;
         $("mario-fin-titre").textContent = M.fin.titre;
-        $("mario-fin-texte").textContent = texte(M.fin.texte);
+        $("mario-fin-texte").textContent = texte(M.fin.texte) + " " + M.fin.question;
+        $("mario-finale").textContent = M.fin.finale;
         $("mario-retour").textContent = M.fin.bouton;
         $("mario-fin").hidden = false;
         window.Son.effet("oui");
@@ -905,6 +906,12 @@ window.Mario = (() => {
     window.Boss.retourLune(montrer);
   }
   $("mario-retour").addEventListener("click", quitter);
+  $("mario-finale").addEventListener("click", () => {
+    window.Son.effet("oui");
+    nettoyer();
+    actif = false;
+    window.Finale.entrer(montrer);
+  });
 
   /* Textes fixes */
   $("mario-titre-nom").textContent = M.titre;

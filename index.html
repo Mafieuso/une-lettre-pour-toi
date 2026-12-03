@@ -13,12 +13,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Parisienne&family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=19">
-  <link rel="stylesheet" href="css/chaos.css?v=19">
-  <link rel="stylesheet" href="css/captcha.css?v=19">
-  <link rel="stylesheet" href="css/lune.css?v=19">
-  <link rel="stylesheet" href="css/boss.css?v=19">
-  <link rel="stylesheet" href="css/mario.css?v=19">
+  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/chaos.css?v=20">
+  <link rel="stylesheet" href="css/captcha.css?v=20">
+  <link rel="stylesheet" href="css/lune.css?v=20">
+  <link rel="stylesheet" href="css/boss.css?v=20">
+  <link rel="stylesheet" href="css/mario.css?v=20">
+  <link rel="stylesheet" href="css/finale.css?v=20">
 </head>
 <body>
   <div id="ciel" aria-hidden="true" hidden></div>
@@ -194,7 +195,7 @@
           <p id="pause-aide"></p>
         </div>
       </div>
-      <div id="mario-fin" hidden><h2 id="mario-fin-titre"></h2><p id="mario-fin-texte"></p><button type="button" id="mario-retour"></button></div>
+      <div id="mario-fin" hidden><h2 id="mario-fin-titre"></h2><p id="mario-fin-texte"></p><button type="button" id="mario-finale"></button><button type="button" id="mario-retour"></button></div>
     </div>
     <footer id="mario-console">
       <div id="mario-route"><div id="route-piste"><span id="route-remplie"></span><img id="route-heros" src="assets/mario-marche.webp" alt=""></div><span id="route-but">🏰</span></div>
@@ -221,6 +222,28 @@
       <img class="titre-poro" id="titre-bowser" src="assets/poro-bowser.webp" alt="">
     </div>
     <div id="mario-carton" hidden><h2 id="mario-carton-titre"></h2><p id="mario-carton-sous"></p></div>
+  </section>
+
+  <!-- 9. La grande finale (remplie par js/finale.js) -->
+  <section id="scene-finale" class="scene">
+    <canvas id="finale-toile"></canvas>
+    <p id="finale-ligne" aria-live="polite"></p>
+    <p id="finale-aide"></p>
+    <img class="finale-acteur finale-poro" id="finale-p1" src="assets/poro-champi.webp" alt="" loading="lazy">
+    <img class="finale-acteur finale-poro" id="finale-p2" src="assets/poro-bowser.webp" alt="" loading="lazy">
+    <img class="finale-acteur finale-poro" id="finale-p3" src="assets/poroleon.webp" alt="" loading="lazy">
+    <img class="finale-acteur finale-poro" id="finale-p4" src="assets/porobeil.webp" alt="" loading="lazy">
+    <img class="finale-acteur" id="finale-elle" src="assets/princesse.webp" alt="" loading="lazy">
+    <img class="finale-acteur" id="finale-lui" src="assets/mario-marche.webp" alt="" loading="lazy">
+    <div id="finale-bouquet" hidden>
+      <h2 id="finale-jetaime"></h2>
+      <p id="finale-prenom"></p>
+      <p id="finale-signature"></p>
+    </div>
+    <div id="finale-choix" hidden>
+      <button type="button" id="finale-revoir"></button>
+      <button type="button" id="finale-lune"></button>
+    </div>
   </section>
 
   <div id="garde" role="dialog" aria-modal="true" aria-labelledby="garde-titre" hidden>
@@ -263,16 +286,17 @@
 
   <noscript><p class="noscript">Active JavaScript pour lire ta lettre 💌</p></noscript>
 
-  <script src="js/config.js?v=19"></script>
-  <script src="js/effects.js?v=19"></script>
-  <script src="js/audio.js?v=19"></script>
-  <script src="js/refus.js?v=19"></script>
-  <script src="js/captcha.js?v=19"></script>
-  <script src="js/captcha-jeux.js?v=19"></script>
-  <script src="js/osselets.js?v=19"></script>
-  <script src="js/lune.js?v=19"></script>
-  <script src="js/boss.js?v=19"></script>
-  <script src="js/mario.js?v=19"></script>
-  <script src="js/app.js?v=19"></script>
+  <script src="js/config.js?v=20"></script>
+  <script src="js/effects.js?v=20"></script>
+  <script src="js/audio.js?v=20"></script>
+  <script src="js/refus.js?v=20"></script>
+  <script src="js/captcha.js?v=20"></script>
+  <script src="js/captcha-jeux.js?v=20"></script>
+  <script src="js/osselets.js?v=20"></script>
+  <script src="js/lune.js?v=20"></script>
+  <script src="js/boss.js?v=20"></script>
+  <script src="js/mario.js?v=20"></script>
+  <script src="js/finale.js?v=20"></script>
+  <script src="js/app.js?v=20"></script>
 </body>
 </html>

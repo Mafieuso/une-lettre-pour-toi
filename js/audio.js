@@ -22,7 +22,7 @@ window.Son = (() => {
   const MOTIF = [0, 2, 1, 3, 2, 3, 1, 2];
   const ACCORDS_NUIT = [[57, 60, 64, 71], [53, 57, 60, 64], [48, 55, 60, 64], [55, 59, 62, 69]];
   let theme = "douce", dernierGlisse = 0;
-  const combat = () => ["boss", "theo", "mario", "chateau"].includes(theme);   // toujours le synthé
+  const combat = () => ["boss", "theo", "mario", "chateau", "finale"].includes(theme);   // toujours le synthé
   const hz = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
   function note(freq, debut, duree, volume, forme = "sine") {
@@ -76,7 +76,23 @@ window.Son = (() => {
     }
   }
 
+  /* La grande finale : accords amples et mélodie qui monte (composition originale) */
+  const ACCORDS_FIN = [[48, 64, 67, 72], [43, 62, 67, 71], [45, 64, 69, 72], [41, 65, 69, 72]];
+  const CHANT = [76, 0, 79, 84, 83, 0, 79, 0, 81, 0, 84, 88, 86, 0, 84, 83, 84, 0, 88, 91, 89, 88, 86, 0, 84, 0, 83, 86, 84, 0, 0, 0];
+  function planifierFinale() {
+    while (prochain < ctx.currentTime + .4) {
+      const accord = ACCORDS_FIN[Math.floor(pas / 8) % 4];
+      if (pas % 8 === 0) { note(hz(accord[0]), prochain, 2.6, .17, "triangle"); accord.slice(1).forEach((n) => note(hz(n), prochain, 2.4, .045)); }
+      note(hz(accord[1 + [0, 1, 2, 1][pas % 4]] + 12), prochain, .5, .04, "triangle");
+      const n = CHANT[pas % 32];
+      if (n) { note(hz(n), prochain, .9, .1); note(hz(n - 12), prochain, .7, .035, "triangle"); }
+      prochain += .29;
+      pas++;
+    }
+  }
+
   function planifier() {
+    if (theme === "finale") return planifierFinale();
     if (theme === "mario" || theme === "chateau") return planifierJeu();
     if (combat()) return planifierCombat();
     while (prochain < ctx.currentTime + .4) {
@@ -243,7 +259,8 @@ window.Son = (() => {
   const piece = bruitage((t) => { note(hz(88), t, .08, .08, "square"); note(hz(93), t + .07, .3, .08, "square"); });
   const ecrase = bruitage((t) => { note(180, t, .1, .25, "square"); note(70, t + .04, .18, .35); });
   const aie = bruitage((t) => [67, 62, 57, 50].forEach((n, i) => note(hz(n), t + i * .08, .16, .13, "square")));
+  const petard = bruitage((t) => { note(85 + Math.random() * 30, t, .35, .16); for (let i = 0; i < 6; i++) note(1500 + Math.random() * 2600, t + .05 + Math.random() * .3, .09, .018, "triangle"); });
   const feu = bruitage((t) => { for (let i = 0; i < 8; i++) note(90 + Math.random() * 120, t + i * .025, .08, .07, "sawtooth"); });
 
-  return { demarrer, degrader, effet, glisse, battement, nuit, ambiance, voix, choc, lame, saut, piece, ecrase, aie, feu };
+  return { demarrer, degrader, effet, glisse, battement, nuit, ambiance, voix, choc, lame, saut, piece, ecrase, aie, feu, petard };
 })();

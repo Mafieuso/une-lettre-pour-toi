@@ -533,8 +533,31 @@ window.CONFIG = {
     fin: {
       titre: "THE END ❤",
       texte: "Cursed sauvée, malédiction brisée, plombier comblé. Merci d'avoir joué jusqu'au bout.",
+      question: "Et maintenant ?",
+      finale: "VOIR LE FINALE",
       bouton: "RETOURNER SOUS LA LUNE"
     }
+  },
+
+  /* ---------- La grande finale (après le mini-jeu) ---------- */
+  grandFinale: {
+    onglet: "Je t'aime ❤️",
+    ongletRetour: "Une lettre pour toi 💌",
+    phrases: [
+      "{prenom}...",
+      "Une enveloppe, des épreuves, la Lune, un boss, un château...",
+      "Tout ça, je l'ai fait pour toi.",
+      "Pour que tu te le rappelles, les jours où tu en doutes.",
+      "C'est toi que j'ai choisie.",
+      "Toi. Maintenant.",
+      "Et jusqu'à la fin."
+    ],
+    jeTaime: "Je t'aime",
+    sousJeTaime: "{prenom} ❤",
+    signature: "Je t'ai choisie, et je te choisirai jusqu'à la fin.\nThéo",
+    revoir: "Revoir le finale ✨",
+    lune: "Retourner sous la Lune 🌙",
+    aide: "touche l'écran pour continuer"
   },
 
   /* ---------- Écran final ---------- */
