@@ -2,7 +2,6 @@
 .captcha { text-align: left; font-family: "Segoe UI", system-ui, sans-serif; }
 .captcha-entete { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid rgba(120,60,80,.18); }
 .captcha-logo { font-size: 1.5rem; white-space: nowrap; }
-.captcha-entete small { display: block; opacity: .65; font-size: .75rem; }
 #captcha-progression { display: flex; gap: 8px; list-style: none; margin: 16px 0 20px; }
 #captcha-progression li { flex: 1; height: 7px; border-radius: 10px; background: rgba(196,48,79,.18); transition: background .5s; }
 #captcha-progression li.fait { background: var(--accent); }
@@ -16,6 +15,120 @@
 .captcha-valider { display: block; margin: 18px 0 0 auto; padding: 11px 26px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; }
 .captcha-valider:disabled { opacity: .45; cursor: default; }
 .captcha-message { min-height: 2.8em; margin-top: 12px; font-weight: 600; color: var(--accent); text-align: center; }
+
+/* Indications */
+#captcha-indice { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: #fff4d6; color: #6b4a00; font-size: .95rem; text-align: center; }
+#captcha-indice:empty { display: none; }
+#captcha-indice.visible { animation: surgit .5s cubic-bezier(.3,1.8,.5,1) both; }
+#captcha-aide { display: block; margin: 14px auto 0; font-size: .9rem; text-decoration: underline; opacity: .75; }
+#captcha-contenu.occupe { pointer-events: none; }
+.lien { display: block; margin: 8px 0 10px auto; font-size: .9rem; text-decoration: underline; }
+
+.vignette.bonne { animation: briller 1s ease-in-out 4; border-color: #f5b301; }
+@keyframes briller { 50% { box-shadow: 0 0 0 5px rgba(255,200,40,.55), 0 0 26px 8px rgba(255,195,30,.85); background: #fff6cf; scale: 1.06; } }
+.vignette.intrus { opacity: .4; }
+
+/* Décor derrière la jauge */
+#ambiance-jauge {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; display: grid; place-items: start center;
+  background: radial-gradient(circle at 50% 55%, hsl(var(--teinte) 85% calc(88% - var(--chaleur) * 16%)), hsl(var(--teinte) 60% calc(34% + var(--chaleur) * 22%)));
+  transition: background .25s;
+}
+.ambiance-visage { margin-top: 4vh; font-size: clamp(4rem, 20vw, 9rem); line-height: 1; scale: calc(.6 + var(--chaleur) * .6); transition: scale .25s; filter: drop-shadow(0 8px 20px rgba(0,0,0,.25)); }
+#ambiance-jauge.plein { animation: coeur-bat 1s ease-in-out infinite; }
+@keyframes coeur-bat { 20% { filter: brightness(1.18) saturate(1.3); } }
+body:has(#ambiance-jauge) #scene-captcha { justify-content: flex-end; }
+.jauge-guide { margin-top: 16px; text-align: center; font-style: italic; min-height: 1.5em; }
+
+/* Questions à réponses */
+.reponses { display: grid; gap: 10px; }
+.reponse { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; text-align: left; background: #fff; border: 2px solid #eadde0; border-radius: 12px; transition: border-color .2s, background .2s, scale .15s; }
+.reponse:hover { border-color: #e7a2b1; }
+.reponse-case { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid #a9999e; border-radius: 6px; color: #fff; font-weight: 700; }
+.radio .reponse-case { border-radius: 50%; }
+.reponse[aria-checked="true"], .reponse[aria-pressed="true"] { border-color: var(--accent); background: #fdeef1; }
+.reponse[aria-checked="true"] .reponse-case, .reponse[aria-pressed="true"] .reponse-case { background: var(--accent); border-color: var(--accent); }
+.reponse[aria-checked="true"] .reponse-case::after, .reponse[aria-pressed="true"] .reponse-case::after { content: "✓"; }
+.reponse.barree { border-color: #d11; background: #ffe5e5; animation: choc .4s ease 3; }
+.reponse.barree .reponse-texte { text-decoration: line-through 3px #d11; }
+.reponse.corrigee { border-color: #f5b301; background: #fff6d8; scale: 1.04; font-weight: 700; }
+
+.fausse-souris { position: fixed; z-index: 95; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); transition: left 1s cubic-bezier(.5,0,.2,1), top 1s cubic-bezier(.5,0,.2,1), opacity .7s, scale .15s; }
+.fausse-souris.clic { animation: clic-souris .3s ease; }
+@keyframes clic-souris { 50% { scale: .7; } }
+.fausse-souris.part { opacity: 0; translate: 60px 90px; transition: translate .8s, opacity .8s; }
+
+/* Réactions */
+#fete { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+.mot-doux { position: absolute; padding: 4px 14px; white-space: nowrap; font-family: var(--manuscrit); font-weight: 700; color: #fff; background: linear-gradient(135deg, #ff7694, #c4304f); border-radius: 40px; box-shadow: 0 6px 18px rgba(150,20,60,.35); animation: surgit .5s cubic-bezier(.3,2,.5,1) both; }
+body.en-fete::before { animation: coeur-bat .9s ease-in-out infinite; }
+body.en-fete .carte { animation: coeur-bat .9s ease-in-out infinite; box-shadow: 0 0 60px 14px rgba(255,120,150,.6); }
+body.pardon::before { filter: grayscale(.8) brightness(.6); }
+body.pardon .carte { animation: tremblote .5s ease-in-out 5; filter: saturate(.7); }
+@keyframes tremblote { 25% { translate: -7px 0; rotate: -.8deg; } 75% { translate: 7px 0; rotate: .8deg; } }
+
+/* Puzzle cœur */
+.puzzle-plateau { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; max-width: 330px; margin: 0 auto; transition: gap .8s; }
+.place, .piece { aspect-ratio: 1; padding: 0; line-height: 0; }
+.place svg, .piece svg { width: 100%; height: 100%; pointer-events: none; }
+.place { border: 1px dashed rgba(196,48,79,.4); }
+.place svg { opacity: .13; }
+.place.remplie { border-color: transparent; }
+.place.remplie svg { opacity: 1; }
+.place.indice { animation: briller .9s ease-in-out infinite; }
+.place.indice svg { opacity: .45; }
+.place.faux { animation: choc .45s ease; }
+.puzzle-plateau.complet { gap: 0; animation: pouls 1s ease-in-out 3; }
+.puzzle-plateau.complet .place { border: 0; margin: -.3px; }
+.puzzle-reserve { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 300px; margin: 18px auto 0; }
+.piece { position: relative; touch-action: none; background: #fff; border: 2px solid #eadde0; border-radius: 10px; cursor: grab; }
+.piece.choisie { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(196,48,79,.22); scale: 1.06; }
+.piece.tenue { z-index: 5; cursor: grabbing; box-shadow: 0 14px 26px rgba(80,10,40,.35); }
+
+/* Mot déformé */
+.mot-deforme { background: #fff; border: 1px solid #e3d3d8; border-radius: 10px; line-height: 0; }
+.mot-deforme svg { width: 100%; }
+.mot-champ { width: 100%; padding: 13px; font: 600 1.3rem "Segoe UI", sans-serif; letter-spacing: .15em; text-align: center; text-transform: uppercase; color: var(--encre); border: 2px solid #d9c6cc; border-radius: 10px; }
+.mot-champ::placeholder { letter-spacing: 0; text-transform: none; font-weight: 400; }
+.mot-champ.faux { border-color: #d11; animation: choc .45s ease; }
+
+/* Duel */
+.duel-score { text-align: center; font-weight: 700; margin-bottom: 8px; white-space: pre-wrap; }
+.arene { position: relative; height: min(300px, 42vh); min-height: 230px; overflow: hidden; touch-action: manipulation; border-radius: 14px; background: radial-gradient(circle, #fff, #fbdde3); border: 2px solid #eac3cc; }
+.duel-robot { position: absolute; left: 45%; top: 40%; z-index: 1; pointer-events: none; font-size: 2.3rem; transition-property: left, top; transition-timing-function: cubic-bezier(.6,0,.8,.8); }
+.duel-coeur { position: absolute; z-index: 2; width: 56px; height: 56px; margin: -6px; font-size: 2.2rem; user-select: none; animation: surgit .2s ease both; }
+.arene .duel-jouer { position: absolute; z-index: 3; left: 50%; top: 50%; translate: -50% -50%; margin: 0; white-space: nowrap; }
+
+/* Paires */
+.tapis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.carte-paire { position: relative; aspect-ratio: 3 / 4; perspective: 600px; }
+.carte-paire span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .45s; font-size: 2rem; }
+.carte-paire .dos { background: linear-gradient(135deg, #ee6d87, #a3162f); color: #ffd5dd; box-shadow: inset 0 0 0 3px rgba(255,255,255,.35); }
+.carte-paire .face { background: #fff; border: 2px solid #eadde0; transform: rotateY(180deg); }
+.carte-paire.ouverte .dos, .carte-paire.apercu .dos { transform: rotateY(-180deg); }
+.carte-paire.ouverte .face, .carte-paire.apercu .face { transform: rotateY(0); }
+.carte-paire.trouvee .face { border-color: #f5b301; background: #fff6d8; }
+
+/* Cadenas */
+.cadenas { text-align: center; font-size: 4rem; line-height: 1.2; }
+.cadenas.faux { animation: choc .45s ease; }
+.cadenas.ouvert { animation: surgit .6s cubic-bezier(.3,2,.5,1); }
+.enigme { text-align: center; margin: 4px 0 14px; font-size: 1.15rem; font-weight: 600; }
+.molettes { display: flex; justify-content: center; gap: 14px; }
+.molette { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.molette button { width: 62px; height: 40px; border-radius: 8px; background: #f8e3e7; color: var(--accent); }
+.molette output { display: grid; place-items: center; width: 62px; height: 68px; font-size: 2.4rem; font-weight: 800; background: #fff; border: 2px solid #d9c6cc; border-radius: 10px; }
+.molette.juste output { border-color: #1e9e55; background: #e5f8ec; }
+
+/* Scanner */
+.scanner { --p: 0; position: relative; display: block; width: 200px; height: 200px; margin: 0 auto; border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.scanner svg { width: 100%; height: 100%; rotate: -90deg; fill: none; stroke-width: 8; }
+.scanner .piste { stroke: #f6d8dd; }
+.scanner .anneau { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.scanner span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 5rem; scale: calc(1 + var(--p) * .35); pointer-events: none; }
+.scanner.actif span { animation: pouls calc(1s - var(--p) * .55s) ease-in-out infinite; }
+.scanner.actif, .scanner.reussi { box-shadow: 0 0 calc(20px + var(--p) * 50px) calc(var(--p) * 16px) rgba(255,90,130,.6); }
+.scanner-pourcent { text-align: center; margin-top: 12px; font-size: 1.5rem; font-weight: 800; color: var(--accent); }
 
 /* n°1 : case « robot » et grille */
 .robot { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px 16px; text-align: left; background: #fff; border: 1px solid #d8cfd2; border-radius: 8px; box-shadow: 0 2px 8px rgba(80,20,40,.08); }

@@ -1,7 +1,7 @@
 /* =====================================================================
    Chef d'orchestre : enveloppe → lettre → (refus) → OUI → CAPTCHA → final
-   Astuce pour tes essais : ajoute ?ecran=lettre, ?ecran=captcha ou
-   ?ecran=final à la fin de l'adresse.
+   Astuce pour tes essais : ajoute à la fin de l'adresse ?ecran=lettre,
+   ?ecran=captcha&n=4 (CAPTCHA n°4), ?ecran=final ou ?ecran=lune.
    ===================================================================== */
 (() => {
   const C = window.CONFIG;
@@ -114,13 +114,13 @@
       const e = etapes[Math.min(Math.floor(p * etapes.length), etapes.length - 1)] || "";
       if ($("verif-etape").textContent !== e) $("verif-etape").textContent = e;
       if (p < 1) setTimeout(avancer, 50);
-      else setTimeout(lancerCaptcha, 600);
+      else setTimeout(() => lancerCaptcha(), 600);
     })();
   }
 
-  function lancerCaptcha() {
+  function lancerCaptcha(depart = 0) {
     montrer("scene-captcha");
-    window.Captcha.lancer(C.captchas, terminer);
+    window.Captcha.lancer(C.captchas.map((e) => ({ ...e, consigne: texte(e.consigne) })), terminer, depart);
   }
 
   function terminer() {
@@ -131,11 +131,15 @@
       window.Effets.explosion(Math.random() * window.innerWidth, Math.random() * window.innerHeight * .6, 45);
       if (++n >= 6) clearInterval(feu);
     }, 550);
+    // Puis on s'envole vers la Lune
+    setTimeout(() => window.Lune.monter(montrer), 4800);
   }
 
   /* ---------- Raccourcis de test ---------- */
-  const ecran = new URLSearchParams(location.search).get("ecran");
+  const adresse = new URLSearchParams(location.search);
+  const ecran = adresse.get("ecran");
   if (ecran === "lettre") { ouvrirLettre(); setTimeout(toutAfficher, 100); }
-  if (ecran === "captcha") lancerCaptcha();
+  if (ecran === "captcha") lancerCaptcha((Number(adresse.get("n")) || 1) - 1);
+  if (ecran === "lune") window.Lune.monter(montrer);
   if (ecran === "final") terminer();
 })();

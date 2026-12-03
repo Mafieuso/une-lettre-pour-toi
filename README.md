@@ -15,7 +15,8 @@ Tout se modifie dans **`js/config.js`** :
 | les fenêtres d'erreur              | `fenetresErreur`                  |
 | le bouton qui s'enfuit             | `fuite`                           |
 | l'écran de vérification / final    | `verification`, `final`           |
-| les CAPTCHA                        | `captchas`                        |
+| les CAPTCHA (textes, réponses)     | `captchas`, `delaiIndice`         |
+| le message sur la Lune             | `lune`                            |
 | la musique et les animations       | `musique`, `animations`           |
 
 Pour utiliser ta propre musique : mets le fichier dans `assets/musique.mp3`
@@ -23,7 +24,8 @@ puis écris `fichier: "assets/musique.mp3"`.
 
 ## Tester
 
-Double-clique sur `index.html`. Raccourcis : `?ecran=lettre`, `?ecran=captcha`, `?ecran=final`.
+Double-clique sur `index.html`. Raccourcis à ajouter à l'adresse : `?ecran=lettre`,
+`?ecran=captcha&n=4` (CAPTCHA n°4), `?ecran=final`, `?ecran=lune`.
 
 ## Organisation
 
@@ -35,7 +37,10 @@ css/captcha.css     le faux CAPTCHA
 js/config.js        ✏️ tes textes et réglages
 js/app.js           enchaînement des écrans
 js/refus.js         chaos progressif et bouton fugitif
-js/captcha.js       structure des CAPTCHA
+js/captcha.js       moteur des CAPTCHA et questions
+js/captcha-jeux.js  puzzle, mot, duel, paires, cadenas, scanner
+js/lune.js          montée vers la Lune
+css/lune.css        ambiance de nuit
 js/effects.js       pétales, cœurs, pluie, glitch
 js/audio.js         musique et sons
 ```

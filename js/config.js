@@ -141,25 +141,37 @@ window.CONFIG = {
     duree: 4200              // millisecondes
   },
 
-  /* ---------- LES 3 CAPTCHA ----------
-     n°1 "grille", n°2 "jauge", n°3 "aVenir" (à concevoir).
-     Voir js/captcha.js pour ajouter un nouveau type.            */
+  /* ---------- LES CAPTCHA (joués dans cet ordre) ----------
+     "titre" est numéroté automatiquement.
+     "indice" : petit coup de pouce (bouton 💡, ou après un moment sans rien faire).
+     Tu peux en supprimer, les déplacer ou en copier un.        */
+  delaiIndice: 15000,        // millisecondes sans rien faire avant l'indice automatique
+
   captchas: [
+    /* 1 — Robot + grille */
     {
       type: "grille",
-      titre: "Vérification n°1",
       consigne: "Prouve que tu n'es pas un robot.",
       caseRobot: "Je ne suis pas un robot",
       question: "Sélectionne toutes les images contenant un cœur",
       bonnes: ["❤️", "💖", "💝", "💘"],                 // les cœurs à trouver
       pieges: ["🍕", "🌵", "🐱", "🚗", "🧦", "🥦", "🌙", "🍓"],
-      erreur: "Hmm... il manque un cœur, ou il y a un intrus. Réessaie 🙂"
+      erreur: "Presque, mon cœur ! Regarde, je fais briller les bons pour toi ✨",
+      bravo: "Parfait ! Tu as l'œil... et le cœur ❤️",
+      indice: "Cherche tout ce qui ressemble à un cœur, même décoré 💝"
     },
+    /* 2 — Jauge d'amour */
     {
       type: "jauge",
-      titre: "Vérification n°2",
       consigne: "À quel point tu m'aimes ?",
-      // Réponses quand c'est en dessous de 100 % (dans l'ordre)
+      // Petite indication et visage selon la hauteur de la jauge
+      paliers: [
+        { jusqua: 20,  emoji: "😢", texte: "Il fait très froid par ici... monte !" },
+        { jusqua: 45,  emoji: "😕", texte: "Mouais... mon cœur attend mieux." },
+        { jusqua: 70,  emoji: "🙂", texte: "Ça se réchauffe, continue !" },
+        { jusqua: 99,  emoji: "🥰", texte: "Oh ! Encore un tout petit peu..." },
+        { jusqua: 100, emoji: "😍", texte: "Voilàààà ! Tu peux valider ❤️" }
+      ],
       refus: [
         "{valeur} % ? Le système pense que le curseur a glissé.",
         "{valeur} %... Tu peux faire mieux, je le sais.",
@@ -167,10 +179,116 @@ window.CONFIG = {
       ],
       aide: 15,                  // de combien la jauge « aide » à partir du 3e essai raté
       aCent: "100 % ? Seulement ?! Attends, ça monte tout seul...",
-      infini: "Niveau détecté : ∞. Là, on est d'accord ❤️"
+      infini: "Niveau détecté : ∞. Là, on est d'accord ❤️",
+      indice: "Un seul conseil : tout à droite ➡️"
     },
-    { type: "aVenir", titre: "Vérification n°3", consigne: "Spécialement pour toi." }
+    /* 3 — Choix multiple */
+    {
+      type: "choix",
+      consigne: "Une question importante...",
+      question: "Qu'est-ce que tu es pour moi ?",
+      reponses: [
+        { texte: "La personne que je vais marier" },
+        { texte: "Une bonne fille" },
+        {
+          texte: "Un passe-temps",
+          // La souris vient corriger cette réponse
+          remplacerPar: "La femme de ma vie",
+          message: "Hop hop hop ! Tu ne peux pas cocher ça : je remplace la réponse 3 par « La femme de ma vie ». À aucun moment je ne te considère comme un passe-temps ❤️"
+        },
+        { texte: "Mon petit cœur" }
+      ],
+      vide: "Coche au moins une réponse 🥺",
+      bravo: "Bonne réponse. Tu es tout ça, et bien plus.",
+      toutes: "Tu as tout coché ? Tu as compris : tu es tout pour moi ❤️",
+      indice: "Tu peux cocher plusieurs réponses 😉"
+    },
+    /* 4 — Puzzle cœur */
+    {
+      type: "puzzle",
+      consigne: "Mon cœur est en morceaux : reconstitue-le.",
+      mots: ["Toi", "&", "Moi"],
+      aide: "Touche une pièce puis son emplacement (ou fais-la glisser).",
+      erreur: "Pas tout à fait ici... regarde les contours 🙂",
+      bravo: "Il ne manquait que toi ❤️",
+      indice: "Je fais clignoter la bonne place de la pièce choisie."
+    },
+    /* 5 — Question à réactions */
+    {
+      type: "quiz",
+      consigne: "Réponds honnêtement...",
+      question: "Tu continueras de m'aimer même si je suis un débile qui fait plein de boulettes ?",
+      reponses: [
+        { texte: "Oui, je t'aime plus que tout", reaction: "fete",   message: "AAAAH 😭❤️ Je suis la personne la plus chanceuse du monde !" },
+        { texte: "Oui, t'inquiète",              reaction: "suite",  message: "Ouf. Je prends 😌" },
+        { texte: "Non, va te faire foutre",      reaction: "excuse", message: "Aïe... pardon. Pardon pour toutes mes boulettes 🥺 Je vais faire des efforts, promis." }
+      ],
+      messagesFete: ["Je t'aime ❤️", "Mon amour", "Tu es parfaite", "💋", "Ma vie", "Pour toujours", "😍", "Mon trésor", "Rien que toi", "💞"],
+      indice: "Il n'y a pas de piège... mais une réponse me ferait très plaisir 👀"
+    },
+    /* 6 — Mot déformé */
+    {
+      type: "mot",
+      consigne: "Recopie le mot déformé.",
+      mot: "AMOUR",
+      erreur: "Pas encore... regarde bien les lettres 🙂",
+      bravo: "Oui ! C'est exactement ce que je ressens.",
+      indice: "Ça commence par A, et c'est ce que je ressens pour toi."
+    },
+    /* 7 — Duel contre un robot */
+    {
+      type: "duel",
+      consigne: "Attrape les cœurs avant le robot !",
+      points: 5,                 // premier à 5
+      vitesseRobot: 1500,        // temps (ms) que met le robot ; plus grand = plus facile
+      bonus: 450,                // le robot ralentit d'autant après chaque défaite
+      gagne: "Tu as battu le robot ! Mon cœur est à toi 🏆",
+      perdu: "Le robot a eu de la chance... il fatigue, réessaie, tu vas y arriver 💪",
+      indice: "Touche le cœur dès qu'il apparaît, n'attends pas !"
+    },
+    /* 8 — Jeu de paires (proposition) */
+    {
+      type: "paires",
+      consigne: "Retrouve les paires de notre histoire.",
+      images: ["💌", "🌹", "💍", "🌙", "🧸", "🍫"],
+      bravo: "Toutes les paires... comme nous deux ❤️",
+      indice: "Je te montre toutes les cartes une seconde 👀"
+    },
+    /* 9 — Code secret (proposition) */
+    {
+      type: "code",
+      consigne: "Ouvre le cadenas de mon cœur.",
+      code: "143",
+      enigme: "I ❤ YOU... en chiffres.",
+      erreur: "Le cadenas résiste. Essaie encore, ma belle 🔒",
+      bravo: "Clic ! Il n'était fermé que pour les autres 🔓",
+      indice: "Compte les lettres : I (?) LOVE (?) YOU (?)"
+    },
+    /* 10 — Scanner du cœur (proposition) */
+    {
+      type: "scanner",
+      consigne: "Dernière étape : pose ton doigt sur mon cœur et ne le lâche pas.",
+      duree: 6000,               // millisecondes à tenir
+      phrases: ["Lecture de tes sentiments...", "Je sens ton cœur...", "Il bat plus vite !", "Ne lâche pas...", "Synchronisation des deux cœurs..."],
+      lache: "Hé, ne me lâche pas 🥺 On recommence.",
+      bravo: "Nos deux cœurs battent au même rythme 💞",
+      indice: "Maintiens appuyé (clic ou doigt) jusqu'à 100 %."
+    }
   ],
+
+  /* ---------- LA LUNE (après les CAPTCHA) ----------
+     ✏️ Message provisoire : remplace-le par quelque chose de très personnel. */
+  lune: {
+    invitation: "Lève les yeux... il y a quelque chose sur la Lune.",
+    bouton: "Ouvrir le message de la Lune",
+    titre: "Sous la même Lune",
+    paragraphes: [
+      "Si tu lis ceci, c'est que tu es allée jusqu'au bout. Merci.",
+      "Peu importe la distance ou l'heure : quand tu regardes la Lune, dis-toi que je pense à toi.",
+      "(Ici viendra mon message le plus personnel.)"
+    ],
+    signature: "Je t'aime, jusqu'à la Lune et retour ♡"
+  },
 
   /* ---------- Écran final ---------- */
   final: {

@@ -1,0 +1,49 @@
+/* La montée vers la Lune */
+#ciel {
+  position: fixed; left: 0; right: 0; top: 0; height: 300vh; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, #02030f 0%, #0b1038 35%, #2a1e5c 55%, #7b3f7e 70%, #e58ca0 84%, #f9d5da 100%);
+  transform: translateY(-200vh);        /* on voit le bas : couleurs du site */
+  transition: transform 4.6s cubic-bezier(.6,0,.25,1);
+}
+body.monte #ciel { transform: translateY(0); }
+.scene.descend { transition: transform 3.2s cubic-bezier(.6,0,.7,.6), opacity 2.4s ease .6s; transform: translateY(100vh); opacity: 0; }
+body.monte { overflow-x: hidden; }
+body.nuit { color: #eef0ff; }
+html:has(body.nuit) { background: #02030f; }
+
+#scene-lune.active { gap: 26px; text-align: center; animation: apparition 1.6s ease both; }
+#lune {
+  position: relative; width: min(280px, 66vw); aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 34%, rgba(150,140,160,.55) 0 8%, transparent 9%),
+    radial-gradient(circle at 64% 60%, rgba(150,140,160,.5) 0 12%, transparent 13%),
+    radial-gradient(circle at 58% 24%, rgba(150,140,160,.4) 0 5%, transparent 6%),
+    radial-gradient(circle at 32% 70%, rgba(150,140,160,.4) 0 6%, transparent 7%),
+    radial-gradient(circle at 78% 40%, rgba(150,140,160,.35) 0 4%, transparent 5%),
+    radial-gradient(circle at 38% 32%, #fffdf2, #e8e1cf 55%, #a9a2ae);
+  box-shadow: 0 0 40px 8px rgba(255,248,220,.55), 0 0 130px 50px rgba(150,160,255,.28), inset -22px -18px 45px rgba(40,30,70,.45);
+  animation: lever 2.6s cubic-bezier(.2,.8,.2,1) both, halo 6s ease-in-out 2.6s infinite;
+}
+@keyframes lever { from { translate: 0 -70vh; scale: .5; } }
+@keyframes halo { 50% { translate: 0 -10px; } }
+#lune::after { content: "💌"; position: absolute; left: 50%; top: 48%; translate: -50% -50%; font-size: 3.6rem; filter: drop-shadow(0 0 14px #ff9ab3); animation: pouls 1.8s ease-in-out infinite; }
+.ouverte #lune { width: min(170px, 40vw); transition: width 1s; }
+.ouverte #lune::after { content: "♥"; color: #d8315b; }
+#lune-invitation { font-family: var(--calligraphie); font-size: clamp(1.7rem, 7vw, 2.4rem); max-width: 600px; text-shadow: 0 0 18px rgba(160,170,255,.8); }
+#lune-ouvrir { padding: 15px 30px; border-radius: 100px; font-size: 1.25rem; font-weight: 700; color: #1a1440; background: linear-gradient(135deg, #fffdf2, #d9d4ff); box-shadow: 0 0 30px rgba(200,200,255,.6); animation: pouls 2.2s ease-in-out infinite; }
+.ouverte #lune-ouvrir, .ouverte #lune-invitation { display: none; }
+
+#lune-lettre {
+  width: min(560px, 100%); padding: 32px 26px; border-radius: 20px;
+  background: rgba(18,20,60,.72); backdrop-filter: blur(8px);
+  border: 1px solid rgba(220,220,255,.28); box-shadow: 0 0 60px rgba(140,150,255,.25);
+  animation: deplier 1.2s cubic-bezier(.2,.8,.2,1) both;
+}
+#lune-titre { font-family: var(--calligraphie); font-weight: 400; font-size: 2.4rem; color: #ffd7e1; margin-bottom: 18px; }
+#lune-corps p, #lune-signature { font-family: var(--manuscrit); font-size: 1.55rem; line-height: 1.4; margin-bottom: 14px; opacity: 0; animation: apparition 1.4s ease forwards; }
+#lune-signature { color: #ffd7e1; margin: 22px 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  #ciel { transition-duration: .3s; }
+  #lune-corps p, #lune-signature { opacity: 1; }
+}

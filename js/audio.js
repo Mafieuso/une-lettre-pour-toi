@@ -14,6 +14,8 @@ window.Son = (() => {
   // Progression d'accords originale (numéros de notes MIDI)
   const ACCORDS = [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]];
   const MOTIF = [0, 2, 1, 3, 2, 3, 1, 2];
+  const ACCORDS_NUIT = [[57, 60, 64, 71], [53, 57, 60, 64], [48, 55, 60, 64], [55, 59, 62, 69]];
+  let deNuit = false, dernierGlisse = 0;
   const hz = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
   function note(freq, debut, duree, volume, forme = "sine") {
@@ -28,7 +30,8 @@ window.Son = (() => {
 
   function planifier() {
     while (prochain < ctx.currentTime + .4) {
-      const accord = ACCORDS[Math.floor(pas / 8) % ACCORDS.length];
+      const suite = deNuit ? ACCORDS_NUIT : ACCORDS;
+      const accord = suite[Math.floor(pas / 8) % suite.length];
       const faux = abime > 1 ? (Math.random() - .5) * abime * .35 : 0;
       const mineur = abime > 0 && pas % 8 === 3 ? -1 : 0;
       if (!(abime >= 3 && Math.random() < abime * .07)) {      // notes qui sautent
@@ -37,7 +40,7 @@ window.Son = (() => {
         note(hz(n + 12), prochain, .6, .03, "triangle");
         if (pas % 8 === 0) note(hz(accord[0] - 12), prochain, 3, .12);
       }
-      let intervalle = .36 + Math.min(abime, 2) * .09;
+      let intervalle = (deNuit ? .6 : .36) + Math.min(abime, 2) * .09;
       if (abime >= 3) intervalle = Math.random() < .2 ? .09 : .3 + Math.random() * .35;
       prochain += intervalle;
       pas++;
@@ -92,8 +95,27 @@ window.Son = (() => {
     if (nom === "clic") note(hz(84), t, .3, .12);
   }
 
+  /* Note qui suit la jauge : aiguë et claire en montant, grave et douce en descendant */
+  function glisse(valeur, monte) {
+    if (!ctx || !actif || !window.CONFIG.animations.effetsSonores) return;
+    const maintenant = Date.now();
+    if (maintenant - dernierGlisse < 55) return;
+    dernierGlisse = maintenant;
+    const f = 220 * Math.pow(2, valeur / 45);
+    note(f, ctx.currentTime, monte ? .16 : .22, .17, monte ? "triangle" : "sine");
+    if (monte) note(f * 1.5, ctx.currentTime + .03, .12, .06);
+  }
+
+  function battement() {
+    if (!ctx || !actif || !window.CONFIG.animations.effetsSonores) return;
+    note(70, ctx.currentTime, .18, .5);
+    note(58, ctx.currentTime + .16, .22, .38);
+  }
+
+  function nuit() { deNuit = true; pas = 0; effet("oui"); }
+
   bouton.addEventListener("click", () => { actif = !actif; preparer(); appliquer(); });
   document.addEventListener("visibilitychange", () => { if (ctx) appliquer(); });
 
-  return { demarrer, degrader, effet };
+  return { demarrer, degrader, effet, glisse, battement, nuit };
 })();

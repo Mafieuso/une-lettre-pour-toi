@@ -13,11 +13,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Parisienne&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/chaos.css">
-  <link rel="stylesheet" href="css/captcha.css">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/chaos.css?v=4">
+  <link rel="stylesheet" href="css/captcha.css?v=4">
+  <link rel="stylesheet" href="css/lune.css?v=4">
 </head>
 <body>
+  <div id="ciel" aria-hidden="true" hidden></div>
   <!-- Décor animé (pétales, cœurs, lumières) -->
   <canvas id="fx-fond" aria-hidden="true"></canvas>
 
@@ -90,12 +92,14 @@
     <div class="carte captcha">
       <div class="captcha-entete">
         <span class="captcha-logo">🛡️❤️</span>
-        <div><strong>LoveCAPTCHA™</strong><small>Contrôle 100 % fictif — aucune donnée n'est collectée</small></div>
+        <div><strong>LoveCAPTCHA™</strong></div>
       </div>
       <ol id="captcha-progression"></ol>
       <h2 id="captcha-titre"></h2>
       <p id="captcha-consigne"></p>
       <div id="captcha-contenu"></div>
+      <p id="captcha-indice" aria-live="polite"></p>
+      <button type="button" id="captcha-aide">💡 Un petit indice</button>
     </div>
   </section>
 
@@ -106,6 +110,18 @@
       <h2 id="final-titre"></h2>
       <p id="final-texte"></p>
       <p id="final-mot"></p>
+    </div>
+  </section>
+
+  <!-- 6. La Lune -->
+  <section id="scene-lune" class="scene">
+    <div id="lune" aria-hidden="true"></div>
+    <p id="lune-invitation"></p>
+    <button id="lune-ouvrir" type="button"></button>
+    <div id="lune-lettre" hidden>
+      <h2 id="lune-titre"></h2>
+      <div id="lune-corps"></div>
+      <p id="lune-signature"></p>
     </div>
   </section>
 
@@ -124,11 +140,13 @@
 
   <noscript><p class="noscript">Active JavaScript pour lire ta lettre 💌</p></noscript>
 
-  <script src="js/config.js"></script>
-  <script src="js/effects.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/refus.js"></script>
-  <script src="js/captcha.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/config.js?v=4"></script>
+  <script src="js/effects.js?v=4"></script>
+  <script src="js/audio.js?v=4"></script>
+  <script src="js/refus.js?v=4"></script>
+  <script src="js/captcha.js?v=4"></script>
+  <script src="js/captcha-jeux.js?v=4"></script>
+  <script src="js/lune.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

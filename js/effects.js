@@ -45,6 +45,11 @@ window.Effets = (() => {
       p.taille = p.type === "goutte" ? hasard(8, 18) : hasard(18, 34);
       p.vy = p.type === "goutte" ? hasard(5, 9) : hasard(1, 2.2);
       p.couleur = p.type === "goutte" ? "#9fb0ff" : "#ff4d7d"; p.alpha = hasard(.35, .8);
+    } else if (mode === "nuit") {
+      p.type = Math.random() < .93 ? "lueur" : "coeur";
+      p.taille = p.type === "lueur" ? hasard(.6, 2.4) : hasard(5, 9);
+      p.vy = p.type === "lueur" ? hasard(.02, .12) : hasard(-.35, -.15);
+      p.couleur = p.type === "lueur" ? "#ffffff" : "#ff9ab3"; p.alpha = hasard(.35, .95);
     } else { // bugs
       p.type = Math.random() < .6 ? "pixel" : "brise";
       p.taille = hasard(6, 26);
@@ -114,13 +119,26 @@ window.Effets = (() => {
     }
   }
 
+  let filante = null;
+  function etoileFilante() {
+    if (calme) return;
+    if (!filante && Math.random() < .006) filante = { x: hasard(L * .3, L), y: hasard(0, H * .4), vie: 1 };
+    if (!filante) return;
+    filante.x -= 11; filante.y += 4.5; filante.vie -= .022;
+    const g = cf.createLinearGradient(filante.x, filante.y, filante.x + 110, filante.y - 45);
+    g.addColorStop(0, `rgba(255,255,255,${Math.max(0, filante.vie)})`); g.addColorStop(1, "rgba(255,255,255,0)");
+    cf.strokeStyle = g; cf.lineWidth = 2;
+    cf.beginPath(); cf.moveTo(filante.x, filante.y); cf.lineTo(filante.x + 110, filante.y - 45); cf.stroke();
+    if (filante.vie <= 0) filante = null;
+  }
+
   function boucle(t) {
     cf.clearRect(0, 0, L, H);
     particules.forEach((p, i) => {
       p.phase += .02; p.rot += .008;
       p.y += p.vy;
       p.x += mode === "bugs" ? (Math.random() < .015 ? hasard(-60, 60) : 0)
-           : (mode === "coeurs" ? Math.sin(p.phase) * .55 : -.6);
+           : (mode === "coeurs" ? Math.sin(p.phase) * .55 : mode === "nuit" ? 0 : -.6);
       if (p.y > H + 50 || p.y < -50 || p.x < -60) particules[i] = creer(false);
       else dessiner(p);
     });
@@ -130,6 +148,7 @@ window.Effets = (() => {
       cf.save(); cf.translate(e.x, e.y); cf.rotate(e.rot += .04);
       cf.globalAlpha = Math.max(0, Math.min(1, e.vie * 2)); cf.fillStyle = e.couleur; coeur(cf, e.taille); cf.restore();
     });
+    if (mode === "nuit") etoileFilante();
     dessinerGlitch(t);
     requestAnimationFrame(boucle);
   }
