@@ -17,6 +17,8 @@ Tout se modifie dans **`js/config.js`** :
 | l'écran de vérification / final    | `verification`, `final`           |
 | les CAPTCHA (textes, réponses)     | `captchas`, `delaiIndice`         |
 | le message sur la Lune             | `lune`                            |
+| le boss final et ses répliques     | `boss`                            |
+| le passage secret (signature)      | `passage`                         |
 | la musique et les animations       | `musique`, `animations`           |
 
 Pour utiliser ta propre musique : mets le fichier dans `assets/musique.mp3`
@@ -25,7 +27,8 @@ puis écris `fichier: "assets/musique.mp3"`.
 ## Tester
 
 Double-clique sur `index.html`. Raccourcis à ajouter à l'adresse : `?ecran=lettre`,
-`?ecran=captcha&n=4` (CAPTCHA n°4), `?ecran=final`, `?ecran=lune`.
+`?ecran=captcha&n=4` (CAPTCHA n°4), `?ecran=final`, `?ecran=lune`,
+`?ecran=boss` (`&n=1` Poroléon, `&n=2` Porobeil, `&n=3` le Maître, `&n=4` la fin).
 
 ## Organisation
 
@@ -41,6 +44,9 @@ js/captcha.js       moteur des CAPTCHA et questions
 js/captcha-jeux.js  puzzle, mot, paires, cadenas, scanner
 js/osselets.js      jeu de dés contre le bot
 js/lune.js          montée vers la Lune
+js/boss.js          boss final : mises en garde, dialogues, combats
+css/boss.css        ambiance de l'arène
+assets/             images de l'arène et des personnages
 css/lune.css        ambiance de nuit
 js/effects.js       pétales, cœurs, pluie, glitch
 js/audio.js         musique et sons

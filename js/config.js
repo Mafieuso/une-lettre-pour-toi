@@ -8,7 +8,7 @@
 window.CONFIG = {
 
   /* ---------- Qui ? ---------- */
-  prenom: "",                       // ex : "Emma" (laisse "" pour ne pas l'afficher)
+  prenom: "Morgane",                // laisse "" pour ne pas l'afficher
 
   /* ---------- Enveloppe d'accueil ---------- */
   enveloppe: {
@@ -19,18 +19,31 @@ window.CONFIG = {
   /* ---------- LA LETTRE ---------- */
   lettre: {
     date: "",                       // ex : "3 décembre" (laisse "" pour la date du jour)
-    salutation: "Mon amour,",
+    salutation: "{prenom},",
     paragraphes: [
-      "Il y a des choses que je n'arrive pas toujours à dire à voix haute, alors j'ai préféré te les écrire.",
-      "Depuis que tu es dans ma vie, les journées ordinaires ont une couleur différente. Un message de toi, et tout devient plus léger.",
-      "J'aime ton rire, ta façon de regarder le monde, et même ces petits détails que tu crois que personne ne remarque. Moi, je les remarque.",
-      "Je ne te promets pas d'être parfait. Je te promets d'être là, sincèrement, et de prendre soin de ce que nous sommes.",
-      "Alors voilà, sans détour : je t'aime."
+      "J'aurais pu t'envoyer un simple message, mais tu mérites un peu plus qu'une notification entre deux autres.",
+      "Alors j'ai pris le temps. Pour te dire que tu occupes mes pensées bien plus souvent que je ne l'avoue, et qu'un mot de toi suffit à changer ma journée.",
+      "J'aime quand tu es là. J'aime ce que nous sommes. Et j'aime même l'idée de toutes les petites choses qu'il nous reste à vivre.",
+      "Je ne suis pas toujours doué pour dire ce que je ressens, et il m'arrive de faire des boulettes. Mais il y a une chose dont je suis certain, et c'est toi.",
+      "Alors lis bien jusqu'au bout, et réponds avec ton cœur : je t'aime."
     ],
-    conclusion: "À toi, de tout mon cœur,",
-    signature: "Moi ♡",
+    conclusion: "À toi, aujourd'hui et demain,",
+    signature: "Théo, ton Maître ♡",
     // Vitesse d'apparition du texte (millisecondes entre chaque mot). Plus petit = plus rapide.
     vitesseMot: 75
+  },
+
+  /* ---------- Passage secret : toucher plusieurs fois la signature ---------- */
+  passage: {
+    clics: 5,
+    titre: "Un passage secret... 🗝️",
+    question: "As-tu déjà fait au moins une fois toutes les étapes ?",
+    oui: "Oui, je les ai toutes faites",
+    non: "Non, pas encore",
+    refus: "Alors pas de raccourci, petite curieuse 😏",
+    destination: "Où veux-tu aller ?",
+    lune: "Sous la Lune 🌙",
+    boss: "La salle du boss ☠"
   },
 
   boutons: {
@@ -292,6 +305,116 @@ window.CONFIG = {
       "Parce que mon amour pour toi n'a pas de limite, et que chaque jour à tes côtés me donne une nouvelle raison de t'aimer."
     ],
     signature: "♡"
+  },
+
+  /* ---------- LE BOSS FINAL (facultatif, bouton discret sur la Lune) ----------
+     Une réplique est soit un texte "...", soit un « loupé » :
+     { t: "début méchant", loupe: "la suite trop mignonne",
+       oups: "...OUPS.", reprise: "retour au méchant" }                    */
+  boss: {
+    boutonSecret: "☠",
+
+    // Mises en garde, dans l'ordre. Elle doit toutes les traverser.
+    gardes: [
+      { titre: "Hé, attends...", texte: "Tu as réussi toutes les épreuves. Toutes ! Il n'y a plus rien à prouver.", rester: "Je reste sous la Lune 🌙", aller: "C'est quoi ce bouton ?" },
+      { titre: "Franchement ? Aucun intérêt.", texte: "Pourquoi t'infliger un BOSS FINAL DE LA MORT QUI TUE, alors qu'un câlin gratuit t'attend ?", rester: "OK, je prends le câlin 🤗", aller: "J'y vais quand même" },
+      { titre: "Non mais sérieusement 😰", texte: "Derrière cette porte : de la sueur, des larmes et des dés pas très gentils. Ici, il y a de jolies étoiles.", rester: "Les étoiles, c'est bien ✨", aller: "Même pas peur" },
+      { titre: "DERNIER avertissement ⚠️", texte: "Le boss est très méchant. Et très susceptible. Personne ne t'oblige, tu as déjà gagné mon cœur.", rester: "Je fais demi-tour 💕", aller: "J'insiste." },
+      { titre: "Bon, VRAIMENT le dernier", texte: "(Le précédent mentait.) Si tu cliques, je ne réponds plus de rien. Mais alors, de RIEN.", rester: "Pitié, je reste 🥺", aller: "OUVRE. CETTE. PORTE." }
+    ],
+    demiTour: "Sage décision ❤️",
+
+    inconnu: "???",
+    intro: [
+      "Mouhahaha...",
+      "MOUHAHAHAHA !",
+      "Tiens, tiens... Quelqu'un a ignoré TOUS les avertissements.",
+      "Tu crois vraiment pouvoir me battre ? Toi ? Tu n'y arriveras JAMAIS.",
+      "Tu aurais dû réfléchir avant de venir ici. MOUHAHAHA !",
+      "Mais je ne vais pas me salir les mains pour si peu... SBIRE !"
+    ],
+
+    sbires: [
+      {
+        nom: "Poroléon", titre: "Amiral des croquettes", image: "assets/poroleon.webp", voix: 620,
+        erreurs: .7,                 // 0 = ne se trompe jamais, 1 = joue n'importe où
+        intro: [
+          "BLEUUUH ! *tire la langue*",
+          "Moi, Poroléon, conquérant des gamelles et amiral de la sieste, je vais t'écraser !",
+          "J'ai étudié la stratégie pendant au moins quatre secondes. Tremble."
+        ],
+        tourBot: ["Je consulte ma carte... elle est à l'envers.", "Mon monocle me dit : ICI !", "Stratégie secrète n°12 : au pif.", "*lèche le dé* Hmm, goût victoire.", "Attends, c'est quoi déjà les règles ?"],
+        botDetruit: ["Oh ! J'ai cassé un truc ? C'était totalement voulu !", "BOUM ! Napo-quoi ? Poro-léon !"],
+        elleDetruit: ["MON DÉ ! Il avait une famille !", "C'est de la triche ! ...C'est quoi, la triche ?", "Ma langue en tombe. Enfin, plus que d'habitude."],
+        perdu: "VICTOIRE ! Je réclame une croquette ! Allez, encore une fois, j'adore gagner.",
+        egalite: "Égalité ? On partage la croquette alors... non. On rejoue.",
+        defaite: [
+          "Non... mon empire de coussins...",
+          "Retraite stratégique !! *roule jusqu'à la sortie*"
+        ]
+      },
+      {
+        nom: "Porobeil", titre: "Butineur d'élite", image: "assets/porobeil.webp", voix: 880,
+        erreurs: .25,
+        intro: [
+          "BZZZZ ! Poroléon n'était qu'un amateur.",
+          "Moi, j'ai LU les règles. En entier. Enfin... la première page.",
+          "Les mêmes chiffres ensemble, on détruit ceux d'en face. Bzz. Prépare-toi à te faire piquer."
+        ],
+        tourBot: ["Calcul en cours... miel + miel = beaucoup de miel.", "Bzz bzz. C'est de la haute précision.", "Observe le coup de l'abeille !", "Je réfléchis. Ne regarde pas mes antennes."],
+        botDetruit: ["PIQUÉ ! Bzzz !", "Calculé. Au millimètre. À l'aile près."],
+        elleDetruit: ["Hé ! J'avais mis du miel dessus !", "Bzzz... tu lis les règles aussi ?!"],
+        raté: ["Oups, mon dard a glissé !", "Zut, j'ai confondu le 3 et le 8. Il n'y a pas de 8 ? Raison de plus."],
+        perdu: "La ruche triomphe ! Bzz bzz ! Tu veux réessayer ? C'est gratuit.",
+        egalite: "Match nul ?! Ça ne se vend pas, le miel nul. Rebelote.",
+        defaite: [
+          "Impossible... j'avais pourtant lu la première page...",
+          "Maître ! Je retourne à la ruche, débrouillez-vous ! BZZZ !"
+        ]
+      }
+    ],
+
+    maitre: {
+      nom: "Théo", titre: "Le Maître · Boss final", voix: 150,
+      avant: [
+        "Quoi ?! Mes deux sbires... vaincus ?",
+        "Bien. Puisqu'il faut tout faire soi-même...",
+        "...contemple enfin le visage de ta perte."
+      ],
+      apres: [
+        "Enfin face à face, misérable mortelle.",
+        { t: "Je vais te réduire en poussière, puis", loupe: "te faire un énorme câlin parce que tu m'as manqué...", oups: "...OUPS. *hum hum*", reprise: "Je disais : EN POUSSIÈRE ! MOUHAHAHA !" },
+        "Mes dés n'ont aucune pitié. Et moi non plus.",
+        { t: "Regarde bien ce visage, c'est le dernier que tu verras", loupe: "avant de t'endormir, j'espère, tous les soirs de ma vie.", oups: "...Pardon ?! Oublie.", reprise: "C'est le dernier visage que tu verras avant ta DÉFAITE !" },
+        "Prends tes dés. Qu'on en finisse."
+      ],
+      // Pendant la partie : phrases méchantes, avec un loupé de temps en temps
+      mechant: ["Sens-tu le désespoir monter ?", "Chacun de mes dés scelle ton destin.", "MOUHAHAHA ! Tremble !", "Même la table a peur de moi.", "Abandonne tant qu'il est encore temps.", "Je suis né dans les ténèbres. Et un peu dans le canapé.", "Ta chance s'achève ici."],
+      loupes: [
+        { t: "Tu joues tellement mal que", loupe: "même comme ça je te trouve adorable.", oups: "...OUPS.", reprise: "que c'en est PITOYABLE ! Voilà." },
+        { t: "Arrête de me regarder comme ça,", loupe: "tu es beaucoup trop jolie, je n'arrive plus à me concentrer...", oups: "...euh. Non.", reprise: "Arrête, ça ne marchera pas sur un être aussi MALÉFIQUE que moi !" },
+        { t: "Quand j'aurai gagné, tu devras", loupe: "me faire un bisou. Ou dix.", oups: "...Effacez ça.", reprise: "tu devras M'APPELER MAÎTRE pour l'éternité !" },
+        { t: "Mon cœur est froid comme la pierre,", loupe: "sauf quand tu souris, là il fond complètement.", oups: "...C'est la chaleur des bougies.", reprise: "FROID. Très froid. Un congélateur." },
+        { t: "Rien ne pourra m'arrêter,", loupe: "à part si tu me dis « je t'aime ».", oups: "...Ne le dis surtout pas !", reprise: "RIEN, tu entends ?!" }
+      ],
+      botDetruit: ["Réduit en cendres !", "Pleure donc sur ton petit dé."],
+      elleDetruit: ["COMMENT OSES-TU ?!", "Ce dé était mon préféré...", "Insolente !"],
+      distrait: "Je... je ne suis pas du tout distrait par toi. Joue.",
+      perdu: "MOUHAHAHA ! Écrasée ! ...Tu veux une revanche ? Parce que j'aime bien te garder là.",
+      egalite: "Égalité ?! Les ténèbres exigent une revanche.",
+      defaite: [
+        "NON ! IMPOSSIBLE ! Vaincu... par TOI ?!",
+        "J'avais tout prévu. Les sbires. Les dés. La grosse voix.",
+        { t: "Tu n'as gagné qu'une bataille, car", loupe: "mon cœur, tu l'avais déjà gagné depuis longtemps.", oups: "...", reprise: "...Non. Cette fois, je ne l'efface pas." },
+        "Le méchant rend les armes, {prenom}. Je t'aime. ❤"
+      ]
+    },
+
+    victoire: {
+      titre: "Boss final vaincu 👑",
+      texte: "Récompense débloquée : un vrai câlin, à réclamer au Maître en personne.",
+      bouton: "Retourner sous la Lune 🌙"
+    }
   },
 
   /* ---------- Écran final ---------- */

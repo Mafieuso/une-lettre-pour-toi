@@ -50,6 +50,11 @@ window.Effets = (() => {
       p.taille = p.type === "lueur" ? hasard(.6, 2.4) : hasard(5, 9);
       p.vy = p.type === "lueur" ? hasard(.02, .12) : hasard(-.35, -.15);
       p.couleur = p.type === "lueur" ? "#ffffff" : "#ff9ab3"; p.alpha = hasard(.35, .95);
+    } else if (mode === "braises") {
+      p.type = "braise";
+      p.taille = hasard(.8, 2.8);
+      p.vy = hasard(-1.5, -.35);
+      p.couleur = choisir(["#ff5a1f", "#ff2b2b", "#ffb347", "#ff3d5a"]); p.alpha = hasard(.4, .95);
     } else { // bugs
       p.type = Math.random() < .6 ? "pixel" : "brise";
       p.taille = hasard(6, 26);
@@ -90,6 +95,10 @@ window.Effets = (() => {
     } else if (p.type === "lueur") {
       cf.globalAlpha = p.alpha * (.5 + .5 * Math.sin(p.phase * 3));
       cf.shadowBlur = 14; cf.shadowColor = "#fff"; cf.fillStyle = "#fff";
+      cf.beginPath(); cf.arc(0, 0, s, 0, 7); cf.fill();
+    } else if (p.type === "braise") {
+      cf.globalAlpha = p.alpha * (.6 + .4 * Math.sin(p.phase * 5));
+      cf.shadowBlur = 10; cf.shadowColor = p.couleur;
       cf.beginPath(); cf.arc(0, 0, s, 0, 7); cf.fill();
     } else if (p.type === "goutte") {
       cf.lineWidth = 1.6; cf.beginPath(); cf.moveTo(0, 0); cf.lineTo(-2, s); cf.stroke();
@@ -138,7 +147,7 @@ window.Effets = (() => {
       p.phase += .02; p.rot += .008;
       p.y += p.vy;
       p.x += mode === "bugs" ? (Math.random() < .015 ? hasard(-60, 60) : 0)
-           : (mode === "coeurs" ? Math.sin(p.phase) * .55 : mode === "nuit" ? 0 : -.6);
+           : (mode === "coeurs" ? Math.sin(p.phase) * .55 : mode === "nuit" ? 0 : mode === "braises" ? Math.sin(p.phase * 2) * .6 : -.6);
       if (p.y > H + 50 || p.y < -50 || p.x < -60) particules[i] = creer(false);
       else dessiner(p);
     });

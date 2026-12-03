@@ -12,11 +12,12 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Parisienne&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
-  <link rel="stylesheet" href="css/chaos.css?v=8">
-  <link rel="stylesheet" href="css/captcha.css?v=8">
-  <link rel="stylesheet" href="css/lune.css?v=8">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Parisienne&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/chaos.css?v=13">
+  <link rel="stylesheet" href="css/captcha.css?v=13">
+  <link rel="stylesheet" href="css/lune.css?v=13">
+  <link rel="stylesheet" href="css/boss.css?v=13">
 </head>
 <body>
   <div id="ciel" aria-hidden="true" hidden></div>
@@ -127,8 +128,57 @@
       <h2 id="lune-titre"></h2>
       <div id="lune-corps"></div>
       <p id="lune-signature"></p>
+      <button id="secret" type="button" aria-label="Un passage secret"></button>
     </div>
   </section>
+
+  <!-- 7. Le boss final (facultatif, rempli par js/boss.js) -->
+  <section id="scene-boss" class="scene">
+    <div class="arene-gauche">
+      <div class="arene-vue">
+        <div class="arene-decor">
+          <img class="arene-table" src="assets/table.webp" alt="">
+          <div id="maitre" class="combattant" hidden><img src="assets/maitre.webp" alt="Le boss"></div>
+          <div id="sbire" class="combattant" hidden><img alt=""></div>
+        </div>
+        <p id="plaque" hidden><strong></strong><small></small></p>
+      </div>
+      <div id="dialogue" role="button" tabindex="0">
+        <p id="dialogue-nom"></p>
+        <p id="dialogue-texte" aria-live="polite"></p>
+        <span id="dialogue-suite" aria-hidden="true">▼</span>
+      </div>
+    </div>
+    <div id="arene-jeu"></div>
+    <div id="victoire" hidden>
+      <h2 id="victoire-titre"></h2>
+      <p id="victoire-texte"></p>
+      <button type="button" id="victoire-retour"></button>
+    </div>
+  </section>
+
+  <div id="garde" role="dialog" aria-modal="true" aria-labelledby="garde-titre" hidden>
+    <div class="garde-carte">
+      <h2 id="garde-titre"></h2>
+      <p id="garde-texte"></p>
+      <div class="garde-choix">
+        <button type="button" id="garde-rester"></button>
+        <button type="button" id="garde-aller"></button>
+      </div>
+    </div>
+  </div>
+  <!-- Passage secret (5 touches sur la signature) -->
+  <div id="passage" class="fenetre-choix" role="dialog" aria-modal="true" aria-labelledby="passage-titre" hidden>
+    <div class="garde-carte">
+      <h2 id="passage-titre"></h2>
+      <p id="passage-texte"></p>
+      <div class="garde-choix">
+        <button type="button" id="passage-a" class="choix-fort"></button>
+        <button type="button" id="passage-b" class="choix-fort"></button>
+      </div>
+    </div>
+  </div>
+  <div id="voile" aria-hidden="true"></div>
 
   <!-- Effets de dégradation (ne bloquent jamais les clics) -->
   <canvas id="fx-glitch" aria-hidden="true"></canvas>
@@ -145,14 +195,15 @@
 
   <noscript><p class="noscript">Active JavaScript pour lire ta lettre 💌</p></noscript>
 
-  <script src="js/config.js?v=8"></script>
-  <script src="js/effects.js?v=8"></script>
-  <script src="js/audio.js?v=8"></script>
-  <script src="js/refus.js?v=8"></script>
-  <script src="js/captcha.js?v=8"></script>
-  <script src="js/captcha-jeux.js?v=8"></script>
-  <script src="js/osselets.js?v=8"></script>
-  <script src="js/lune.js?v=8"></script>
-  <script src="js/app.js?v=8"></script>
+  <script src="js/config.js?v=13"></script>
+  <script src="js/effects.js?v=13"></script>
+  <script src="js/audio.js?v=13"></script>
+  <script src="js/refus.js?v=13"></script>
+  <script src="js/captcha.js?v=13"></script>
+  <script src="js/captcha-jeux.js?v=13"></script>
+  <script src="js/osselets.js?v=13"></script>
+  <script src="js/lune.js?v=13"></script>
+  <script src="js/boss.js?v=13"></script>
+  <script src="js/app.js?v=13"></script>
 </body>
 </html>

@@ -26,8 +26,23 @@
     return d;
   }
 
-  window.Captcha.ajouterType("osselets", (zone, etape, reussir, o) => {
+  /* Colonnes libres du bot, de la meilleure à la pire */
+  function classer(plateaux, tirage) {
+    const interet = (i) =>
+      scoreColonne([...plateaux.lui[i], tirage]) - scoreColonne(plateaux.lui[i]) +
+      scoreColonne(plateaux.moi[i]) - scoreColonne(plateaux.moi[i].filter((v) => v !== tirage));
+    return [0, 1, 2].filter((i) => plateaux.lui[i].length < 3).sort((a, b) => interet(b) - interet(a));
+  }
+  const auHasard = (t) => t[Math.floor(Math.random() * t.length)];
+
+  /* Une partie complète. etape : noms et textes ; en option :
+       choisir(classement, defaites) : colonne jouée par l'adversaire
+       evenement(nom, defaites)      : pour les petites phrases
+       delaiVictoire                 : pause avant reussir()          */
+  function monter(zone, etape, reussir, o) {
     let plateaux, tirage = 0, etat = "debut", defaites = 0;
+    const libelles = etape.boutons || { commencer: "Commencer 🎲", lancer: "Lancer le dé 🎲", revanche: "Revanche 🎲" };
+    const signaler = (nom) => etape.evenement && etape.evenement(nom, defaites);
 
     function camp(nom, qui) {
       const boite = creer("div", "camp camp-" + qui);
@@ -55,7 +70,7 @@
     const moi = camp(etape.nomJoueur, "moi");
     const centre = creer("div", "osselets-centre");
     const emplacementDe = creer("div", "de-central");
-    const lancer = bouton("captcha-valider", "Commencer 🎲");
+    const lancer = bouton("captcha-valider", libelles.commencer);
     centre.append(emplacementDe, lancer);
     const retour = message();
     retour.textContent = etape.regles;
@@ -98,15 +113,16 @@
       choixPossibles(false);
       emplacementDe.replaceChildren();
       tonTour();
+      signaler("debut");
       // les deux plateaux restent visibles ensemble, même sur téléphone
-      o.plusTard(() => retour.scrollIntoView({ behavior: "smooth", block: "end" }), 60);
+      if (!etape.sansDefilement) o.plusTard(() => retour.scrollIntoView({ behavior: "smooth", block: "end" }), 60);
     }
 
     function tonTour() {
       etat = "lancer";
       moi.boite.classList.add("actif"); lui.boite.classList.remove("actif");
       lancer.hidden = false;
-      lancer.textContent = "Lancer le dé 🎲";
+      lancer.textContent = libelles.lancer;
     }
 
     function rouler(ensuite) {
@@ -128,7 +144,11 @@
       window.Son.effet("clic");
       const detruits = plateaux[autre][i].filter((v) => v === tirage).length;
       const valeur = tirage;
-      if (!detruits) return o.plusTard(ensuite, 450);
+      if (!detruits) {
+        if (plateaux[qui][i].filter((v) => v === tirage).length > 1) signaler(qui === "moi" ? "doubleElle" : "doubleBot");
+        return o.plusTard(ensuite, 450);
+      }
+      signaler(qui === "moi" ? "elleDetruit" : "botDetruit");
 
       // les dés identiques d'en face explosent
       camps[autre].colonnes[i].cases.querySelectorAll(".de").forEach((d, k) => {
@@ -153,13 +173,9 @@
 
     /* Le bot : plutôt malin, puis de plus en plus gentil après chaque défaite */
     function choixDuBot() {
-      const libres = [0, 1, 2].filter((i) => plateaux.lui[i].length < 3);
-      const hasard = libres[Math.floor(Math.random() * libres.length)];
-      if (defaites === 1 || (defaites === 0 && Math.random() < .3)) return hasard;
-      const interet = (i) =>
-        scoreColonne([...plateaux.lui[i], tirage]) - scoreColonne(plateaux.lui[i]) +
-        scoreColonne(plateaux.moi[i]) - scoreColonne(plateaux.moi[i].filter((v) => v !== tirage));
-      const classement = [...libres].sort((a, b) => interet(b) - interet(a));
+      const classement = classer(plateaux, tirage);
+      if (etape.choisir) return etape.choisir(classement, defaites);
+      if (defaites === 1 || (defaites === 0 && Math.random() < .3)) return auHasard(classement);
       return defaites >= 2 ? classement[classement.length - 1] : classement[0];
     }
 
@@ -167,6 +183,7 @@
       etat = "bot";
       lui.boite.classList.add("actif"); moi.boite.classList.remove("actif");
       retour.textContent = retour.textContent || "À moi de lancer...";
+      signaler("tourBot");
       o.plusTard(() => rouler(() => o.plusTard(() => {
         retour.textContent = "";
         poser("lui", choixDuBot(), () => (plein(plateaux.lui) ? terminer() : tonTour()));
@@ -184,12 +201,13 @@
         window.Son.effet("oui");
         const r = moi.boite.getBoundingClientRect();
         window.Effets.explosion(r.left + r.width / 2, r.top + r.height / 2, 110);
-        return o.plusTard(reussir, 3400);
+        signaler("gagne");
+        return o.plusTard(reussir, etape.delaiVictoire || 3400);
       }
-      if (a < b) { defaites++; retour.textContent = etape.perdu + bilan; window.Son.effet("refus"); }
-      else retour.textContent = etape.egalite + bilan;
+      if (a < b) { defaites++; retour.textContent = etape.perdu + bilan; window.Son.effet("refus"); signaler("perdu"); }
+      else { retour.textContent = etape.egalite + bilan; signaler("egalite"); }
       lancer.hidden = false;
-      lancer.textContent = "Revanche 🎲";
+      lancer.textContent = libelles.revanche;
     }
 
     lancer.addEventListener("click", () => {
@@ -208,5 +226,8 @@
     plateaux = { moi: [[], [], []], lui: [[], [], []] };
     dessiner();
     choixPossibles(false);
-  });
+  }
+
+  window.Osselets = { monter };
+  window.Captcha.ajouterType("osselets", monter);
 })();

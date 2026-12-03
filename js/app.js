@@ -1,7 +1,8 @@
 /* =====================================================================
    Chef d'orchestre : enveloppe → lettre → (refus) → OUI → CAPTCHA → final
    Astuce pour tes essais : ajoute à la fin de l'adresse ?ecran=lettre,
-   ?ecran=captcha&n=4 (CAPTCHA n°4), ?ecran=final ou ?ecran=lune.
+   ?ecran=captcha&n=4 (CAPTCHA n°4), ?ecran=final, ?ecran=lune ou
+   ?ecran=boss (&n=1 Poroléon, 2 Porobeil, 3 le Maître, 4 la fin).
    ===================================================================== */
 (() => {
   const C = window.CONFIG;
@@ -77,6 +78,45 @@
     ecriture = setTimeout(reveler, 900);
   }
 
+  /* ---------- Passage secret : 5 touches sur la signature ---------- */
+  const P = C.passage;
+  let touches = 0, oubli = null, choixA = null, choixB = null;
+
+  function proposer(contenu, a, surA, b, surB) {
+    $("passage-titre").textContent = P.titre;
+    $("passage-texte").textContent = contenu.replace(/ ([!?:])/g, "\u00a0$1");
+    $("passage-a").textContent = a || "";
+    $("passage-b").textContent = b || "";
+    $("passage-a").hidden = !a;
+    $("passage-b").hidden = !b;
+    choixA = surA; choixB = surB;
+    $("passage").hidden = false;
+  }
+  const fermerPassage = () => ($("passage").hidden = true);
+
+  function partir(vers) {
+    fermerPassage();
+    toutAfficher();
+    window.Refus.reparer();
+    window.Son.demarrer();
+    if (vers === "lune") window.Lune.monter(montrer);
+    else window.Boss.entrer(montrer);
+  }
+
+  q(".signature").addEventListener("click", () => {
+    clearTimeout(oubli);
+    oubli = setTimeout(() => (touches = 0), 2500);
+    if (++touches < P.clics) return;
+    touches = 0;
+    window.Son.effet("clic");
+    proposer(P.question,
+      P.oui, () => proposer(P.destination, P.lune, () => partir("lune"), P.boss, () => partir("boss")),
+      P.non, () => { proposer(P.refus); setTimeout(fermerPassage, 2200); });
+  });
+  $("passage-a").addEventListener("click", () => choixA && choixA());
+  $("passage-b").addEventListener("click", () => choixB && choixB());
+  $("passage").addEventListener("click", (e) => { if (e.target === $("passage")) fermerPassage(); });
+
   /* ---------- Ouverture de l'enveloppe ---------- */
   let ouverte = false;
   $("enveloppe").addEventListener("click", () => {
@@ -142,4 +182,5 @@
   if (ecran === "captcha") lancerCaptcha((Number(adresse.get("n")) || 1) - 1);
   if (ecran === "lune") window.Lune.monter(montrer);
   if (ecran === "final") terminer();
+  if (ecran === "boss") window.Boss.arriver(montrer, Number(adresse.get("n")) || 0);
 })();

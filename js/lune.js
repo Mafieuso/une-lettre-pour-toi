@@ -18,10 +18,18 @@ window.Lune = (() => {
   $("lune-signature").textContent = C.lune.signature;
   $("lune-signature").style.animationDelay = .6 + C.lune.paragraphes.length * 1.3 + "s";
 
+  /* Le passage secret, très discret, après la signature */
+  const secret = $("secret");
+  secret.textContent = C.boss.boutonSecret;
+  secret.style.animationDelay = 2.5 + C.lune.paragraphes.length * 1.3 + "s";
+  let changerEcran = null;
+  secret.addEventListener("click", () => window.Boss.prevenir(changerEcran));   // null : le boss garde le sien
+
   /* montrer(id) vient de app.js */
   function monter(montrer) {
     if (partie) return;
     partie = true;
+    changerEcran = montrer;
     const ciel = $("ciel");
     ciel.hidden = false;
     void ciel.offsetWidth;

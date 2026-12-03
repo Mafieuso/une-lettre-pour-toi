@@ -21,7 +21,8 @@ window.Son = (() => {
   const ACCORDS = [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]];
   const MOTIF = [0, 2, 1, 3, 2, 3, 1, 2];
   const ACCORDS_NUIT = [[57, 60, 64, 71], [53, 57, 60, 64], [48, 55, 60, 64], [55, 59, 62, 69]];
-  let deNuit = false, dernierGlisse = 0;
+  let theme = "douce", dernierGlisse = 0;
+  const combat = () => theme === "boss" || theme === "theo";
   const hz = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
   function note(freq, debut, duree, volume, forme = "sine") {
@@ -34,9 +35,28 @@ window.Son = (() => {
     o.start(debut); o.stop(debut + duree + .05);
   }
 
-  function planifier() {
+  /* Musique de combat : basse qui martèle, grosse caisse et nappe sombre */
+  const BASSE = [33, 33, 45, 33, 36, 33, 44, 43, 33, 33, 45, 33, 39, 38, 36, 32];
+  const CRI = [69, 72, 71, 68, 69, 76, 75, 71];
+  function planifierCombat() {
+    const final = theme === "theo";
     while (prochain < ctx.currentTime + .4) {
-      const suite = deNuit ? ACCORDS_NUIT : ACCORDS;
+      const i = pas % 16;
+      note(hz(BASSE[i]), prochain, .22, .11, "sawtooth");
+      note(hz(BASSE[i] + 12), prochain, .12, .035, "square");
+      if (i % 4 === 0 || (final && i % 8 === 6)) { note(62, prochain, .16, .5); note(41, prochain + .03, .2, .4); }
+      if (i % 8 === 4) for (let k = 0; k < 6; k++) note(900 + Math.random() * 2600, prochain + k * .006, .05, .018, "square");
+      if (i === 0) [57, 60, 64].forEach((n) => note(hz(n - (pas % 64 >= 32 ? 1 : 0)), prochain, final ? 2.4 : 3, .045, "sawtooth"));
+      if (final && i % 2 === 0) note(hz(CRI[(pas / 2) % 8] + (pas % 64 >= 32 ? 3 : 0)), prochain, .32, .06, "triangle");
+      prochain += final ? .15 : .19;
+      pas++;
+    }
+  }
+
+  function planifier() {
+    if (combat()) return planifierCombat();
+    while (prochain < ctx.currentTime + .4) {
+      const suite = theme === "nuit" ? ACCORDS_NUIT : ACCORDS;
       const accord = suite[Math.floor(pas / 8) % suite.length];
       const faux = abime > 1 ? (Math.random() - .5) * abime * .35 : 0;
       const mineur = abime > 0 && pas % 8 === 3 ? -1 : 0;
@@ -46,7 +66,7 @@ window.Son = (() => {
         note(hz(n + 12), prochain, .6, .03, "triangle");
         if (pas % 8 === 0) note(hz(accord[0] - 12), prochain, 3, .12);
       }
-      let intervalle = (deNuit ? .6 : .36) + Math.min(abime, 2) * .09;
+      let intervalle = (theme === "nuit" ? .6 : .36) + Math.min(abime, 2) * .09;
       if (abime >= 3) intervalle = Math.random() < .2 ? .09 : .3 + Math.random() * .35;
       prochain += intervalle;
       pas++;
@@ -69,7 +89,9 @@ window.Son = (() => {
     clearInterval(minuteur);
     if (actif && !document.hidden) {
       ctx.resume();
-      if (reglages.fichier) {
+      if (theme === "silence") { if (lecteur) lecteur.pause(); return; }   // on garde les bruitages
+      if (lecteur && combat()) lecteur.pause();
+      if (reglages.fichier && !combat()) {
         if (!lecteur) { lecteur = new Audio(reglages.fichier); lecteur.loop = true; lecteur.volume = volume; }
         lecteur.play().catch(() => {});
       } else {
@@ -117,7 +139,23 @@ window.Son = (() => {
     note(58, ctx.currentTime + .16, .22, .38);
   }
 
-  function nuit() { deNuit = true; pas = 0; effet("oui"); }
+  function nuit() { ambiance("nuit"); effet("oui"); }
+
+  function ambiance(nom) { theme = nom; pas = 0; appliquer(); }
+
+  /* Petit « bip » de chaque lettre dans la boîte de dialogue */
+  function voix(base) {
+    if (!ctx || !actif || !window.CONFIG.animations.effetsSonores) return;
+    note(base * (.94 + Math.random() * .12), ctx.currentTime, .06, .07, "square");
+  }
+
+  /* Grondement et coup de tonnerre */
+  function choc() {
+    if (!ctx || !actif || !window.CONFIG.animations.effetsSonores) return;
+    const t = ctx.currentTime;
+    for (let i = 0; i < 14; i++) note(130 - i * 6 + Math.random() * 20, t + i * .05, .5, .12, "sawtooth");
+    note(48, t, 1.6, .6);
+  }
 
   /* ---------- Bouton son et jauge de volume ---------- */
   const panneau = document.getElementById("panneau-son");
@@ -157,5 +195,5 @@ window.Son = (() => {
   afficherReglage();
   document.addEventListener("visibilitychange", () => { if (ctx) appliquer(); });
 
-  return { demarrer, degrader, effet, glisse, battement, nuit };
+  return { demarrer, degrader, effet, glisse, battement, nuit, ambiance, voix, choc };
 })();
