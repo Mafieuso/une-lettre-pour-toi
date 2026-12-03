@@ -34,7 +34,6 @@
       const p = bouton("place");
       p.dataset.i = i;
       p.setAttribute("aria-label", "Emplacement " + (i + 1));
-      p.innerHTML = dessin(i);          // contour fantôme pour guider
       p.addEventListener("click", () => poser(choisie, p));
       plateau.append(p);
       return p;
@@ -43,29 +42,18 @@
     function choisir(piece) {
       reserve.querySelectorAll(".piece").forEach((x) => x.classList.toggle("choisie", x === piece));
       choisie = piece;
-      places.forEach((p) => p.classList.remove("indice"));
     }
-    function montrerPlace() {
-      const piece = choisie || reserve.querySelector(".piece");
-      if (!piece) return;
-      choisir(piece);
-      places[piece.dataset.i].classList.add("indice");
-    }
-    o.aIndice(montrerPlace);
 
-    let erreurs = 0;
     function poser(piece, place) {
       if (!piece || place.classList.contains("remplie")) return;
       if (piece.dataset.i !== place.dataset.i) {
         retour.textContent = etape.erreur;
         window.Son.effet("refus");
         place.classList.remove("faux"); void place.offsetWidth; place.classList.add("faux");
-        if (++erreurs >= 2) montrerPlace();
         return;
       }
-      erreurs = 0;
-      place.classList.remove("indice");
       place.classList.add("remplie");
+      place.append(piece.querySelector("svg"));
       piece.style.visibility = "hidden";
       piece.classList.remove("piece");
       choisie = null;

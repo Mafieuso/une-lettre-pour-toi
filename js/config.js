@@ -209,9 +209,9 @@ window.CONFIG = {
       consigne: "Mon cœur est en morceaux : reconstitue-le.",
       mots: ["Toi", "&", "Moi"],
       aide: "Touche une pièce puis son emplacement (ou fais-la glisser).",
-      erreur: "Pas tout à fait ici... regarde les contours 🙂",
+      erreur: "Pas tout à fait ici... essaie une autre place 🙂",
       bravo: "Il ne manquait que toi ❤️",
-      indice: "Je fais clignoter la bonne place de la pièce choisie."
+      sansIndice: true           // ni indice, ni image modèle : elle se débrouille
     },
     /* 5 — Question à réactions */
     {

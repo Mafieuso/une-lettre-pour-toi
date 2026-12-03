@@ -73,9 +73,13 @@ window.Captcha = (() => {
 
     const ancienne = $("captcha-contenu");
     const zone = ancienne.cloneNode(false);      // zone neuve : aucun ancien écouteur
+    zone.removeAttribute("class");               // ne pas hériter du blocage des clics
     ancienne.replaceWith(zone);
-    zone.addEventListener("pointerdown", attendreInactivite);
-    zone.addEventListener("input", attendreInactivite);
+    $("captcha-aide").hidden = Boolean(etape.sansIndice);
+    if (!etape.sansIndice) {
+      zone.addEventListener("pointerdown", attendreInactivite);
+      zone.addEventListener("input", attendreInactivite);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     let termine = false;
@@ -93,7 +97,7 @@ window.Captcha = (() => {
       if (position < etapes.length) afficher();
       else { nettoyer(); fin(); }
     }, outils);
-    attendreInactivite();
+    if (!etape.sansIndice) attendreInactivite();
   }
 
   function lancer(liste, quandTermine, depart = 0) {

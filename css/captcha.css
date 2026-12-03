@@ -71,12 +71,8 @@ body.pardon .carte { animation: tremblote .5s ease-in-out 5; filter: saturate(.7
 .puzzle-plateau { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; max-width: 330px; margin: 0 auto; transition: gap .8s; }
 .place, .piece { aspect-ratio: 1; padding: 0; line-height: 0; }
 .place svg, .piece svg { width: 100%; height: 100%; pointer-events: none; }
-.place { border: 1px dashed rgba(196,48,79,.4); }
-.place svg { opacity: .13; }
+.place { border: 2px dashed rgba(196,48,79,.45); border-radius: 4px; background: rgba(255,255,255,.55); }
 .place.remplie { border-color: transparent; }
-.place.remplie svg { opacity: 1; }
-.place.indice { animation: briller .9s ease-in-out infinite; }
-.place.indice svg { opacity: .45; }
 .place.faux { animation: choc .45s ease; }
 .puzzle-plateau.complet { gap: 0; animation: pouls 1s ease-in-out 3; }
 .puzzle-plateau.complet .place { border: 0; margin: -.3px; }
