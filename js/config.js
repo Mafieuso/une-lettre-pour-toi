@@ -43,7 +43,8 @@ window.CONFIG = {
     refus: "Alors pas de raccourci, petite curieuse 😏",
     destination: "Où veux-tu aller ?",
     lune: "Sous la Lune 🌙",
-    boss: "La salle du boss ☠"
+    boss: "La salle du boss ☠",
+    mario: "🍄 Super Théo Bros"
   },
 
   boutons: {
@@ -444,7 +445,95 @@ window.CONFIG = {
     victoire: {
       titre: "Boss final vaincu 👑",
       texte: "Récompense débloquée : un vrai câlin, à réclamer au Maître en personne.",
+      mario: "🍄 Un dernier mini-jeu ?",
       bouton: "Retourner sous la Lune 🌙"
+    }
+  },
+
+  /* ---------- LE DERNIER MINI-JEU (après le boss) ---------- */
+  mario: {
+    onglet: "🍄 Super Théo Bros",
+    ongletRetour: "Une lettre pour toi 💌",
+    titre: "SUPER\nTHEO BROS",
+    sousTitre: "La princesse Cursed est maudite et prisonnière. Seul un plombier très amoureux peut la sauver.",
+    jouer: "JOUER",
+    commandes: "COMMANDES",
+    quitter: "SOUS LA LUNE",
+    logo: "SUPER THEO BROS",
+    clavier: "← → AVANCER   ·   ESPACE SAUTER   ·   ECHAP MENU",
+    hud: { nom: "THEO", coeurs: "COEURS", monde: "MONDE", vies: "VIES", niveau: "1-1", chateau: "CHATEAU" },
+    pause: { bouton: "MENU", titre: "PAUSE", reprendre: "REPRENDRE", recommencer: "RECOMMENCER", lune: "SOUS LA LUNE" },
+    aide: "Clavier : ← → pour avancer, ESPACE pour sauter, ÉCHAP pour le menu.\nSur téléphone : les boutons en bas.\nFrappe les blocs par en dessous.\n🧁 te rend ta taille, ⭐ te rend géante !",
+    monde: "MONDE 1-1",
+    carton: "En route vers le château !",
+    mondeChateau: "LE CHATEAU",
+    cartonChateau: "Ça sent la lave... et Cursed.",
+    noms: { mario: "Théo", monstre: "Bowser", princesse: "Cursed" },
+    touche: "BIM !",
+
+    // Les petites phrases de Mario
+    phrases: {
+      parcours: [                    // x = position dans le niveau (0 = départ, 1450 = château)
+        { x: 40,   t: "It's-a me... Théo !" },
+        { x: 205,  t: "Un tuyau. Je préfère ne pas savoir où il mène." },
+        { x: 440,  t: "Tu joues trop bien. Je suis fier de toi ❤" },
+        { x: 600,  t: "Je ferais n'importe quel saut pour toi." },
+        { x: 760,  t: "Tous ces escaliers... et moi qui ne fais pas de sport." },
+        { x: 940,  t: "Ne regarde pas en bas. Regarde-moi." },
+        { x: 1105, t: "Cursed... je sens la lave. Tu es tout près." },
+        { x: 1335, t: "Le château ! J'arrive, mon amour !" }
+      ],
+      retreci: ["Oh non, je rétrécis !", "Me voilà mini-plombier..."],
+      bonus:  ["Miam ! J'ai retrouvé ma taille !", "Un gâteau, et me revoilà !"],
+      gourmand: ["Miam ! Juste par gourmandise.", "Délicieux. Presque autant que toi."],
+      geant:  ["SUPER THÉO GÉANT !!", "Regarde comme je suis grand !"],
+      finGeant: "Ouf... retour à la normale.",
+      casse:  ["Pardon pour les briques !", "Ça, c'est du muscle."],
+      dur:    "Trop petit pour casser ça... il me faut un gâteau.",
+      saut:   ["Wahou !", "Yahouu !", "Mamma mia, quel saut !", "Hop là !"],
+      chute:  ["Mamma miaaa !", "J'ai fait exprès. Pour voir le fond.", "Même en tombant, je tombe amoureux."],
+      cogne:  ["Aïe ! Ce Poro-champignon est très mal élevé.", "Il m'a léché la moustache !"],
+      ecrase: ["Pouf ! Désolé, petit Poro.", "Personne ne me sépare d'elle !"],
+      coeur:  ["Encore des cœurs ! Ils sont tous pour toi.", "Je fais le plein d'amour !"],
+      bloc:   ["Un cœur dans un bloc ! Normal.", "Ma tête... ça valait le coup."],
+      blesse: ["Aïe, ma salopette !", "Ça brûle !", "Je vais bien... je crois."]
+    },
+
+    perdu: { titre: "GAME OVER", sous: "Pas grave, Cursed compte sur toi. On recommence !" },
+
+    // Au château
+    arrivee: [
+      { qui: "monstre",   t: "GRAAAH ! Qui ose entrer dans mon château ?!" },
+      { qui: "princesse", t: "Mon plombier ?! Attention, il m'a jeté une malédiction !" },
+      { qui: "mario",     t: "Tiens bon, Cursed. J'arrive." },
+      { qui: "monstre",   t: "Essaie donc, petit moustachu amoureux. Je vais te rôtir !" }
+    ],
+    conseil: "Je saute 3 fois sur sa tête !",
+    sautsReussis: ["Et de un !", "Et de deux ! Encore un !"],
+    sonne: [
+      { qui: "monstre", t: "Gnnn... je vois des étoiles..." },
+      { qui: "mario",   t: "La hache ! Si je coupe le pont, c'est fini pour lui." }
+    ],
+    hache: "Vite, à gauche, la hache !",
+    coupHache: "Bon bain !",
+    defaite: [
+      { qui: "monstre",   t: "HAHAHA ! Cuit à point, le plombier !" },
+      { qui: "princesse", t: "Relève-toi ! Je crois en toi !" }
+    ],
+    victoire: [
+      { qui: "monstre",   t: "NOOON ! Pas la lave... elle est beaucoup trop chaude !" },
+      { qui: "princesse", t: "La cage s'ouvre... la malédiction faiblit !" }
+    ],
+    retrouvailles: [
+      { qui: "princesse", t: "Mon héros ! La malédiction est brisée." },
+      { qui: "mario",     t: "Tu n'as jamais été maudite pour moi. Tu es juste parfaite." },
+      { qui: "princesse", t: "Ne me dis pas que ta princesse est dans un autre château..." },
+      { qui: "mario",     t: "Aucun risque. Ma princesse, elle est juste là. Je t'aime, {prenom}." }
+    ],
+    fin: {
+      titre: "THE END ❤",
+      texte: "Cursed sauvée, malédiction brisée, plombier comblé. Merci d'avoir joué jusqu'au bout.",
+      bouton: "RETOURNER SOUS LA LUNE"
     }
   },
 

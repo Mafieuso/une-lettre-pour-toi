@@ -10,6 +10,8 @@
 .fenetre-choix { position: fixed; inset: 0; z-index: 75; display: grid; place-items: center; padding: 20px; background: rgba(30,5,15,.7); backdrop-filter: blur(4px); }
 .choix-fort { width: min(300px, 100%); padding: 13px 20px; border-radius: 100px; font-size: 1.15rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, #ee6d87, #a3162f); box-shadow: 0 6px 16px rgba(160,20,50,.3); }
 .choix-fort + .choix-fort { color: #fbe9c6; background: linear-gradient(135deg, #3a2250, #12081f); }
+#passage-c { color: #fff; background: linear-gradient(135deg, #f24a3f, #b31d16); }
+#passage .choix-fort[hidden] { display: none; }
 
 /* Le menu de triche */
 #scene-boss { position: relative; }
@@ -198,6 +200,7 @@ body.enfer::before { background: radial-gradient(ellipse at 50% 20%, #4a0711 0%,
 #victoire { width: min(460px, calc(100% - 24px)); padding: 24px 20px; border-radius: 18px; text-align: center; background: #fffaf1; color: #5a2a35; box-shadow: 0 0 50px rgba(255,150,170,.6); animation: surgit .7s cubic-bezier(.3,1.8,.5,1) both; }
 #victoire h2 { margin-bottom: 10px; }
 #victoire p { font-size: 1.2rem; margin-bottom: 18px; }
+#victoire-mario { display: block; margin: 0 auto 12px; padding: 14px 28px; border-radius: 100px; font-weight: 700; font-size: 1.1rem; color: #fff; background: linear-gradient(135deg, #ff6a3d, #d8201c); box-shadow: 0 5px 0 #7c0f0c; animation: pouls 1.7s ease-in-out infinite; }
 #victoire-retour { padding: 13px 26px; border-radius: 100px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #ee6d87, #a3162f); }
 
 /* Ordinateur : tout prend la place disponible.

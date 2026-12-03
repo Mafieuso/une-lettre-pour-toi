@@ -22,7 +22,7 @@ window.Son = (() => {
   const MOTIF = [0, 2, 1, 3, 2, 3, 1, 2];
   const ACCORDS_NUIT = [[57, 60, 64, 71], [53, 57, 60, 64], [48, 55, 60, 64], [55, 59, 62, 69]];
   let theme = "douce", dernierGlisse = 0;
-  const combat = () => theme === "boss" || theme === "theo";
+  const combat = () => ["boss", "theo", "mario", "chateau"].includes(theme);   // toujours le synthé
   const hz = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
   function note(freq, debut, duree, volume, forme = "sine") {
@@ -53,7 +53,31 @@ window.Son = (() => {
     }
   }
 
+  /* Airs du mini-jeu (compositions originales), 0 = silence */
+  const AIR = [72, 0, 76, 79, 0, 79, 81, 79, 76, 0, 72, 74, 76, 0, 74, 0, 77, 0, 81, 84, 0, 84, 83, 81, 79, 76, 79, 0, 74, 71, 72, 0];
+  const BASSE_AIR = [48, 55, 48, 55, 45, 52, 43, 55, 53, 60, 53, 60, 55, 62, 48, 55];
+  const SOMBRE = [45, 0, 46, 45, 0, 45, 51, 50, 45, 0, 46, 45, 53, 52, 51, 46];
+  function planifierJeu() {
+    const clair = theme === "mario";
+    while (prochain < ctx.currentTime + .4) {
+      if (clair) {
+        const n = AIR[pas % 32];
+        if (n) note(hz(n), prochain, .16, .07, "square");
+        if (pas % 2 === 0) note(hz(BASSE_AIR[(pas / 2) % 16]), prochain, .2, .13, "triangle");
+        if (pas % 4 === 2) note(3200 + Math.random() * 900, prochain, .03, .015, "square");
+        prochain += .14;
+      } else {
+        const n = SOMBRE[pas % 16];
+        if (n) { note(hz(n - 12), prochain, .2, .13, "sawtooth"); note(hz(n + 12), prochain, .09, .028, "square"); }
+        if (pas % 8 === 0) { note(55, prochain, .2, .45); note(hz(63), prochain, 1.4, .03, "sawtooth"); }
+        prochain += .17;
+      }
+      pas++;
+    }
+  }
+
   function planifier() {
+    if (theme === "mario" || theme === "chateau") return planifierJeu();
     if (combat()) return planifierCombat();
     while (prochain < ctx.currentTime + .4) {
       const suite = theme === "nuit" ? ACCORDS_NUIT : ACCORDS;
@@ -214,5 +238,12 @@ window.Son = (() => {
     }
   }
 
-  return { demarrer, degrader, effet, glisse, battement, nuit, ambiance, voix, choc, lame };
+  const bruitage = (f) => () => { if (ctx && actif && window.CONFIG.animations.effetsSonores) f(ctx.currentTime); };
+  const saut = bruitage((t) => { for (let i = 0; i < 6; i++) note(320 + i * 85, t + i * .018, .06, .055, "square"); });
+  const piece = bruitage((t) => { note(hz(88), t, .08, .08, "square"); note(hz(93), t + .07, .3, .08, "square"); });
+  const ecrase = bruitage((t) => { note(180, t, .1, .25, "square"); note(70, t + .04, .18, .35); });
+  const aie = bruitage((t) => [67, 62, 57, 50].forEach((n, i) => note(hz(n), t + i * .08, .16, .13, "square")));
+  const feu = bruitage((t) => { for (let i = 0; i < 8; i++) note(90 + Math.random() * 120, t + i * .025, .08, .07, "sawtooth"); });
+
+  return { demarrer, degrader, effet, glisse, battement, nuit, ambiance, voix, choc, lame, saut, piece, ecrase, aie, feu };
 })();

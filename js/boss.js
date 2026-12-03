@@ -510,14 +510,18 @@ window.Boss = (() => {
     $("victoire-titre").textContent = B.victoire.titre;
     $("victoire-texte").textContent = B.victoire.texte;
     $("victoire-retour").textContent = B.victoire.bouton;
+    $("victoire-mario").textContent = B.victoire.mario;
     $("victoire").hidden = false;
     $("victoire").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  $("victoire-retour").addEventListener("click", () => {
+  function quitterArene() {
     $("victoire").hidden = true;
     scene.classList.remove("paix", "final");
     vider();
+  }
+  function retourLune(changerEcran) {
+    montrer = changerEcran || montrer;
     document.body.classList.remove("enfer");
     document.body.classList.add("monte", "nuit");
     $("ciel").hidden = false;
@@ -525,7 +529,18 @@ window.Boss = (() => {
     window.Effets.changerMode("nuit", 0);
     window.Son.nuit();
     montrer("scene-lune");
+  }
+  $("victoire-retour").addEventListener("click", () => { quitterArene(); retourLune(); });
+
+  /* Le dernier mini-jeu */
+  $("victoire-mario").addEventListener("click", async () => {
+    window.Son.effet("oui");
+    $("voile").classList.add("noir");
+    await pause(1200);
+    quitterArene();
+    window.Mario.entrer(montrer);
+    $("voile").classList.remove("noir");
   });
 
-  return { prevenir, arriver, entrer };
+  return { prevenir, arriver, entrer, retourLune };
 })();

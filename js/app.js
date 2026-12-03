@@ -80,16 +80,18 @@
 
   /* ---------- Passage secret : 5 touches sur la signature ---------- */
   const P = C.passage;
-  let touches = 0, oubli = null, choixA = null, choixB = null;
+  let touches = 0, oubli = null, choixA = null, choixB = null, choixC = null;
 
-  function proposer(contenu, a, surA, b, surB) {
+  function proposer(contenu, a, surA, b, surB, c, surC) {
     $("passage-titre").textContent = P.titre;
     $("passage-texte").textContent = contenu.replace(/ ([!?:])/g, "\u00a0$1");
     $("passage-a").textContent = a || "";
     $("passage-b").textContent = b || "";
     $("passage-a").hidden = !a;
     $("passage-b").hidden = !b;
-    choixA = surA; choixB = surB;
+    $("passage-c").textContent = c || "";
+    $("passage-c").hidden = !c;
+    choixA = surA; choixB = surB; choixC = surC;
     $("passage").hidden = false;
   }
   const fermerPassage = () => ($("passage").hidden = true);
@@ -100,6 +102,7 @@
     window.Refus.reparer();
     window.Son.demarrer();
     if (vers === "lune") window.Lune.monter(montrer);
+    else if (vers === "mario") window.Mario.entrer(montrer);
     else window.Boss.entrer(montrer);
   }
 
@@ -110,11 +113,12 @@
     touches = 0;
     window.Son.effet("clic");
     proposer(P.question,
-      P.oui, () => proposer(P.destination, P.lune, () => partir("lune"), P.boss, () => partir("boss")),
+      P.oui, () => proposer(P.destination, P.lune, () => partir("lune"), P.boss, () => partir("boss"), P.mario, () => partir("mario")),
       P.non, () => { proposer(P.refus); setTimeout(fermerPassage, 2200); });
   });
   $("passage-a").addEventListener("click", () => choixA && choixA());
   $("passage-b").addEventListener("click", () => choixB && choixB());
+  $("passage-c").addEventListener("click", () => choixC && choixC());
   $("passage").addEventListener("click", (e) => { if (e.target === $("passage")) fermerPassage(); });
 
   /* ---------- Ouverture de l'enveloppe ---------- */
@@ -183,4 +187,5 @@
   if (ecran === "lune") window.Lune.monter(montrer);
   if (ecran === "final") terminer();
   if (ecran === "boss") window.Boss.arriver(montrer, Number(adresse.get("n")) || 0);
+  if (ecran === "mario") window.Mario.essayer(montrer, Number(adresse.get("n")) || 1);
 })();
