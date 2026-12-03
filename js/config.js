@@ -141,12 +141,34 @@ window.CONFIG = {
     duree: 4200              // millisecondes
   },
 
-  /* ---------- LES 3 CAPTCHA (à concevoir ensemble) ----------
-     Pour l'instant ce sont des emplacements vides (type "aVenir").
+  /* ---------- LES 3 CAPTCHA ----------
+     n°1 "grille", n°2 "jauge", n°3 "aVenir" (à concevoir).
      Voir js/captcha.js pour ajouter un nouveau type.            */
   captchas: [
-    { type: "aVenir", titre: "Vérification n°1", consigne: "Le classique." },
-    { type: "aVenir", titre: "Vérification n°2", consigne: "Presque classique..." },
+    {
+      type: "grille",
+      titre: "Vérification n°1",
+      consigne: "Prouve que tu n'es pas un robot.",
+      caseRobot: "Je ne suis pas un robot",
+      question: "Sélectionne toutes les images contenant un cœur",
+      bonnes: ["❤️", "💖", "💝", "💘"],                 // les cœurs à trouver
+      pieges: ["🍕", "🌵", "🐱", "🚗", "🧦", "🥦", "🌙", "🍓"],
+      erreur: "Hmm... il manque un cœur, ou il y a un intrus. Réessaie 🙂"
+    },
+    {
+      type: "jauge",
+      titre: "Vérification n°2",
+      consigne: "À quel point tu m'aimes ?",
+      // Réponses quand c'est en dessous de 100 % (dans l'ordre)
+      refus: [
+        "{valeur} % ? Le système pense que le curseur a glissé.",
+        "{valeur} %... Tu peux faire mieux, je le sais.",
+        "Réponse trop faible. La jauge va t'aider un peu 😇"
+      ],
+      aide: 15,                  // de combien la jauge « aide » à partir du 3e essai raté
+      aCent: "100 % ? Seulement ?! Attends, ça monte tout seul...",
+      infini: "Niveau détecté : ∞. Là, on est d'accord ❤️"
+    },
     { type: "aVenir", titre: "Vérification n°3", consigne: "Spécialement pour toi." }
   ],
 

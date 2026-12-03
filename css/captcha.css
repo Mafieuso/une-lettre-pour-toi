@@ -14,3 +14,25 @@
 .emplacement { padding: 28px 16px; text-align: center; border: 2px dashed rgba(196,48,79,.4); border-radius: 14px; background: rgba(255,255,255,.5); }
 .emplacement span { display: block; font-size: 2.4rem; margin-bottom: 8px; }
 .captcha-valider { display: block; margin: 18px 0 0 auto; padding: 11px 26px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; }
+.captcha-valider:disabled { opacity: .45; cursor: default; }
+.captcha-message { min-height: 2.8em; margin-top: 12px; font-weight: 600; color: var(--accent); text-align: center; }
+
+/* n°1 : case « robot » et grille */
+.robot { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px 16px; text-align: left; background: #fff; border: 1px solid #d8cfd2; border-radius: 8px; box-shadow: 0 2px 8px rgba(80,20,40,.08); }
+.robot:disabled { cursor: default; color: inherit; }
+.robot-case { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid #a9999e; border-radius: 4px; }
+.robot.charge .robot-case { border-radius: 50%; border-color: var(--accent) transparent var(--accent) var(--accent); animation: tourne .7s linear infinite; }
+.robot.coche .robot-case { border-color: transparent; }
+.robot.coche .robot-case::after { content: "✔"; font-size: 26px; color: #1e9e55; }
+@keyframes tourne { to { rotate: 360deg; } }
+.grille-question { padding: 12px 14px; margin-bottom: 8px; color: #fff; background: var(--accent); border-radius: 8px; font-weight: 600; }
+.grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.vignette { position: relative; aspect-ratio: 1; font-size: clamp(2.2rem, 11vw, 3.2rem); background: #fff; border: 3px solid transparent; border-radius: 8px; box-shadow: 0 1px 5px rgba(80,20,40,.14); transition: scale .15s, border-color .15s; }
+.vignette[aria-pressed="true"] { border-color: var(--accent); scale: .92; background: #fdeef1; }
+.vignette[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 2px; left: 6px; font-size: 1rem; font-weight: 700; color: var(--accent); }
+
+/* n°2 : jauge d'amour */
+.jauge-valeur { display: block; margin: 8px 0 22px; text-align: center; font-size: clamp(1.7rem, 7.5vw, 2.4rem); font-weight: 800; color: var(--accent); white-space: nowrap; transition: scale .25s cubic-bezier(.3,1.8,.5,1); }
+.jauge { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; border-radius: 20px; background: linear-gradient(90deg, var(--accent) var(--rempli), #f3d5da var(--rempli)); }
+.jauge::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 5px solid var(--accent); box-shadow: 0 2px 8px rgba(80,0,30,.35); cursor: grab; }
+.jauge::-moz-range-thumb { width: 24px; height: 24px; border: 5px solid var(--accent); border-radius: 50%; background: #fff; cursor: grab; }
