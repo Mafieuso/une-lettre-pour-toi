@@ -324,6 +324,22 @@ window.CONFIG = {
     ],
     demiTour: "Sage décision ❤️",
 
+    // Le menu de triche (marche contre les sbires... pas contre le Maître)
+    triche: {
+      bouton: "🃏 Tricher",
+      titre: "Menu de triche 🤫",
+      detruire: "🗡️ Détruire un dé adverse",
+      pipe: "🎲 Dé pipé : faire un 6",
+      balayer: "🧹 Balayer tous ses dés",
+      viser: "Touche le dé adverse à détruire 🎯",
+      pipeOk: "Dé pipé ! Ton prochain dé sera un 6 😇",
+      rien: "Il n'a aucun dé à détruire pour l'instant.",
+      attendre: "Attends ton tour, petite tricheuse !",
+      confisque: "🚫 Triche confisquée",
+      surpris: "Hé... QU'EST-CE QUE C'EST QUE ÇA ?!",
+      interdit: { t: "TU N'AS PLUS LE DROIT DE TRICHER ! Je l'interdis, et", loupe: "de toute façon tu as déjà volé mon cœur sans tricher...", oups: "...OUPS.", reprise: "ET C'EST TOUT ! Joue à la loyale, misérable !" }
+    },
+
     inconnu: "???",
     intro: [
       "Mouhahaha...",
@@ -345,6 +361,7 @@ window.CONFIG = {
         ],
         tourBot: ["Je consulte ma carte... elle est à l'envers.", "Mon monocle me dit : ICI !", "Stratégie secrète n°12 : au pif.", "*lèche le dé* Hmm, goût victoire.", "Attends, c'est quoi déjà les règles ?"],
         botDetruit: ["Oh ! J'ai cassé un truc ? C'était totalement voulu !", "BOUM ! Napo-quoi ? Poro-léon !"],
+        triche: ["HÉ ! C'est quoi ce menu ?! J'en veux un aussi !", "Tricheuse ! Je le dirai à ma maman Poro !", "Mon dé a disparu... magie ? Non. ARNAQUE !"],
         // Quand elle casse ses dés (coup d'épée)
         blesse: [
           "AÏEUUUH ! Mon beau manteau d'amiral !",
@@ -370,6 +387,7 @@ window.CONFIG = {
         ],
         tourBot: ["Calcul en cours... miel + miel = beaucoup de miel.", "Bzz bzz. C'est de la haute précision.", "Observe le coup de l'abeille !", "Je réfléchis. Ne regarde pas mes antennes."],
         botDetruit: ["PIQUÉ ! Bzzz !", "Calculé. Au millimètre. À l'aile près."],
+        triche: ["BZZ ?! Ce n'est PAS dans la première page des règles !", "Tricherie détectée ! Mes antennes ne mentent jamais !", "Je vais porter plainte au syndicat des abeilles !"],
         blesse: [
           "BZZAÏE ! Mon aile ! Elle était toute neuve !",
           "Hé ! On n'attaque pas une abeille, c'est une espèce protégée !",

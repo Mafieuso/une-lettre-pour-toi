@@ -82,6 +82,7 @@ window.Boss = (() => {
     if (enRoute) return;
     enRoute = true;
     montrer = changerEcran;
+    Triche.rendre();
     planterDecor();
     montrer("scene-boss");
     $("voile").classList.remove("noir");
@@ -230,7 +231,7 @@ window.Boss = (() => {
       plateau.className = "arene-plateau";
       jeu.replaceChildren(plateau);
       scene.classList.add("en-combat");
-      window.Osselets.monter(plateau, {
+      const commandes = window.Osselets.monter(plateau, {
         nomJoueur: C.prenom || "Toi",
         boutons: { commencer: "Jeter les osselets", lancer: "Jeter les osselets", revanche: "Revanche" },
         regles: "Deux dés pareils dans une colonne rapportent bien plus, et détruisent ceux d'en face !",
@@ -241,11 +242,124 @@ window.Boss = (() => {
         minuteurs.forEach(clearTimeout);
         jeu.replaceChildren();
         scene.classList.remove("en-combat");
+        Triche.retirer();
         gagne();
       }, { plusTard: (f, ms) => minuteurs.push(setTimeout(f, ms)) });
+      Triche.installer(commandes, reglages.surTriche);
       setTimeout(() => scene.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     });
   }
+
+  /* ---------- Le menu de triche ---------- */
+  const Triche = (() => {
+    const T = B.triche;
+    const boite = $("triche"), ouvrir = $("triche-ouvrir"), menu = $("triche-menu");
+    let jeu = null, reaction = null, confisquee = false;
+
+    const fermer = () => (menu.hidden = true);
+    $("triche-titre").textContent = T.titre;
+    $("triche-detruire").textContent = T.detruire;
+    $("triche-pipe").textContent = T.pipe;
+    $("triche-balayer").textContent = T.balayer;
+
+    function installer(commandes, surTriche) {
+      jeu = commandes; reaction = surTriche;
+      boite.hidden = false;
+      fermer();
+      ouvrir.disabled = confisquee;
+      ouvrir.textContent = confisquee ? T.confisque : T.bouton;
+    }
+    function retirer() { boite.hidden = true; fermer(); jeu?.finViser(); jeu = null; }
+    function rendre() { confisquee = false; }
+
+    ouvrir.addEventListener("click", () => { menu.hidden = !menu.hidden; window.Son.effet("clic"); });
+
+    function tenter(action) {
+      if (!jeu) return;
+      if (!jeu.sonTour()) { fermer(); return jeu.annoncer(T.attendre); }
+      if (reaction === "interdit") return briser();
+      fermer();
+      if (action === "pipe") { jeu.piper(6); jeu.annoncer(T.pipeOk); return reaction("pipe"); }
+      if (!jeu.desAdverses()) return jeu.annoncer(T.rien);
+      if (action === "balayer") return reaction("balayer", jeu.balayer());
+      jeu.annoncer(T.viser);
+      const r = reaction;
+      jeu.viser((nombre) => r("detruire", nombre));
+    }
+    for (const action of ["detruire", "pipe", "balayer"]) $("triche-" + action).addEventListener("click", () => tenter(action));
+
+    /* Contre le Maître : il s'approche et pulvérise le menu */
+    async function briser() {
+      confisquee = true;
+      ouvrir.disabled = true;
+      const maitreQui = { nom: B.maitre.nom, voix: B.maitre.voix };
+      Dialogue.lancer(T.surpris, maitreQui, true);
+
+      const assaut = $("assaut"), theo = assaut.querySelector("img");
+      const cadre = menu.getBoundingClientRect();
+      const depart = maitre.getBoundingClientRect();
+      const hauteur = Math.min(window.innerHeight * .82, 760), largeur = hauteur * .74;
+      const x = Math.max(-largeur * .25, Math.min(cadre.right - largeur * .45, window.innerWidth - largeur * .8));
+      const y = Math.max(0, Math.min(cadre.top - hauteur * .12, window.innerHeight - hauteur));
+      const loin = { left: depart.left + "px", top: depart.top + "px", height: depart.height * 1.6 + "px" };
+      const pres = { left: x + "px", top: y + "px", height: hauteur + "px" };
+      assaut.hidden = false;
+      maitre.style.visibility = "hidden";
+      Object.assign(theo.style, pres);
+      theo.animate([loin, pres], { duration: 850, easing: "cubic-bezier(.5,0,.2,1)" });
+      window.Son.choc();
+      await pause(1150);
+
+      // le coup d'épée
+      const lame = assaut.querySelector("i");
+      lame.style.top = cadre.top + cadre.height / 2 + "px";
+      lame.style.left = cadre.left + cadre.width / 2 + "px";
+      lame.classList.remove("frappe"); void lame.offsetWidth; lame.classList.add("frappe");
+      theo.animate([{ rotate: "0deg" }, { rotate: "-11deg", offset: .3 }, { rotate: "7deg", offset: .55 }, { rotate: "0deg" }], { duration: 500 });
+      window.Son.lame(3);
+      await pause(220);
+      eclair(); secouer();
+      eparpiller(cadre);
+      fermer();
+      ouvrir.textContent = T.confisque;
+      await pause(1500);
+
+      Object.assign(theo.style, loin);
+      theo.animate([pres, loin], { duration: 700, easing: "ease-in" });
+      await pause(680);
+      assaut.hidden = true;
+      maitre.style.visibility = "";
+      Dialogue.lancer(T.interdit, maitreQui, true);
+    }
+
+    /* Le menu tombe en miettes */
+    function eparpiller(cadre) {
+      const colonnes = 3, rangs = 4;
+      for (let i = 0; i < colonnes; i++) for (let j = 0; j < rangs; j++) {
+        const morceau = menu.cloneNode(true);
+        morceau.removeAttribute("id");
+        morceau.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+        morceau.hidden = false;
+        morceau.className = "triche-miette";
+        const g = (i / colonnes) * 100, d = ((i + 1) / colonnes) * 100, h = (j / rangs) * 100, b = ((j + 1) / rangs) * 100;
+        const tord = () => Math.random() * 9 - 4.5;
+        Object.assign(morceau.style, {
+          left: cadre.left + "px", top: cadre.top + "px", width: cadre.width + "px", height: cadre.height + "px",
+          clipPath: `polygon(${g}% ${h}%, ${d + tord()}% ${h + tord()}%, ${d}% ${b}%, ${g + tord()}% ${b + tord()}%)`
+        });
+        document.body.append(morceau);
+        const dx = (i - 1) * (60 + Math.random() * 110) + tord() * 8;
+        morceau.animate([
+          { transform: "none", opacity: 1 },
+          { transform: `translate(${dx * .6}px, ${(j - 2) * 40 - 30}px) rotate(${tord() * 7}deg)`, opacity: 1, offset: .3 },
+          { transform: `translate(${dx}px, ${window.innerHeight - cadre.top}px) rotate(${tord() * 50}deg)`, opacity: 0 }
+        ], { duration: 1500 + Math.random() * 600, easing: "cubic-bezier(.3,.1,.8,.7)", fill: "forwards" });
+        setTimeout(() => morceau.remove(), 2200);
+      }
+    }
+
+    return { installer, retirer, rendre };
+  })();
 
   /* Elle casse un dé du sbire : il prend un coup d'épée */
   function trancher(nombre = 1) {
@@ -277,8 +391,12 @@ window.Boss = (() => {
     nommer(s.nom, s.titre);
     await Dialogue.raconter(s.intro, qui);
 
-    let tours = 0, coups = 0, sonne = false;
+    let tours = 0, coups = 0, sonne = false, triches = 0;
     await combattre({
+      surTriche(action, nombre) {
+        if (action !== "pipe") { trancher(nombre); sonne = true; }
+        Dialogue.lancer(s.triche[triches++ % s.triche.length], qui, true);
+      },
       nomBot: s.nom,
       gagne: `Tu as battu ${s.nom} !`,
       perdu: `${s.nom} gagne cette manche...`,
@@ -353,6 +471,7 @@ window.Boss = (() => {
 
     let tours = 0, loupe = 0, mechant = 0;
     await combattre({
+      surTriche: "interdit",
       nomBot: M.nom,
       gagne: "Tu as vaincu le Maître !",
       perdu: "Le Maître l'emporte... pour l'instant.",

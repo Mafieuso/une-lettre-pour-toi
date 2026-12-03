@@ -125,10 +125,11 @@
       lancer.textContent = libelles.lancer;
     }
 
-    function rouler(ensuite) {
+    let pipe = 0;                       // dé pipé : valeur forcée de son prochain lancer
+    function rouler(ensuite, force = 0) {
       let n = 0;
       (function tourner() {
-        tirage = 1 + Math.floor(Math.random() * 6);
+        tirage = n >= 9 && force ? force : 1 + Math.floor(Math.random() * 6);
         emplacementDe.replaceChildren(de(tirage, n < 9 ? "roule" : "arrete"));
         window.Son.glisse(20 + Math.random() * 50, true);
         if (n++ < 9) o.plusTard(tourner, 75);
@@ -165,6 +166,7 @@
 
     function jouer(i) {
       if (etat !== "placer" || plateaux.moi[i].length >= 3) return;
+      finViser();
       etat = "attente";
       choixPossibles(false);
       retour.textContent = "";
@@ -216,16 +218,78 @@
       etat = "roule";
       lancer.hidden = true;
       retour.textContent = "";
+      finViser();
+      const force = pipe;
+      pipe = 0;
       rouler(() => {
         etat = "placer";
         choixPossibles(true);
         retour.textContent = `Tu as fait ${tirage} ! Touche une de tes colonnes 👇`;
-      });
+      }, force);
     });
+
+    /* ---------- Les triches (utilisées seulement si l'appelant le veut) ---------- */
+    const sonTour = () => etat === "lancer" || etat === "placer";
+    const desAdverses = () => plateaux.lui.reduce((n, col) => n + col.length, 0);
+
+    /* Fait exploser les dés désignés par aEnlever(colonne, rang) */
+    function exploser(aEnlever) {
+      const avant = etat;
+      etat = "triche";
+      let nombre = 0;
+      lui.colonnes.forEach((col, i) => col.cases.querySelectorAll(".de").forEach((d, k) => {
+        if (aEnlever(i, k)) { d.classList.add("detruit"); nombre++; }
+      }));
+      window.Son.effet("glitch");
+      o.plusTard(() => {
+        plateaux.lui = plateaux.lui.map((col, i) => col.filter((_, k) => !aEnlever(i, k)));
+        dessiner();
+        etat = avant;
+      }, 650);
+      return nombre;
+    }
+
+    let cibler = null;
+    function finViser() {
+      if (!cibler) return;
+      lui.boite.removeEventListener("click", cibler);
+      lui.boite.classList.remove("viser");
+      cibler = null;
+    }
+    /* Elle touche ensuite un dé d'en face ; fait(nombre) est appelé quand il explose */
+    function viser(fait) {
+      finViser();
+      cibler = (e) => {
+        const i = lui.colonnes.findIndex((col) => col.c.contains(e.target));
+        if (i < 0 || !plateaux.lui[i].length || !sonTour()) return;
+        const place = e.target.closest(".case");
+        let k = place ? [...place.parentElement.children].indexOf(place) : -1;
+        if (k < 0 || k >= plateaux.lui[i].length) k = plateaux.lui[i].length - 1;
+        finViser();
+        retour.textContent = "";
+        fait(exploser((x, y) => x === i && y === k));
+      };
+      lui.boite.addEventListener("click", cibler);
+      lui.boite.classList.add("viser");
+    }
+
+    function piper(valeur) {
+      if (etat === "placer") {                 // déjà lancé : le dé change dans sa main
+        tirage = valeur;
+        emplacementDe.replaceChildren(de(tirage, "arrete"));
+        retour.textContent = `Tu as fait ${tirage} ! Touche une de tes colonnes 👇`;
+      } else pipe = valeur;
+    }
 
     plateaux = { moi: [[], [], []], lui: [[], [], []] };
     dessiner();
     choixPossibles(false);
+
+    return {
+      sonTour, desAdverses, viser, finViser, piper,
+      balayer: () => exploser(() => true),
+      annoncer: (t) => (retour.textContent = t)
+    };
   }
 
   window.Osselets = { monter };
