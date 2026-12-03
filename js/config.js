@@ -312,7 +312,7 @@ window.CONFIG = {
      { t: "début méchant", loupe: "la suite trop mignonne",
        oups: "...OUPS.", reprise: "retour au méchant" }                    */
   boss: {
-    boutonSecret: "☠",
+    boutonSecret: "☠️ Accéder au boss",
 
     // Mises en garde, dans l'ordre. Elle doit toutes les traverser.
     gardes: [

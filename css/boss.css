@@ -1,9 +1,9 @@
 /* Le boss final */
 
 /* Le passage secret : à peine visible */
-#secret { display: block; margin: 18px auto -14px; padding: 6px 14px; font-size: .95rem; color: #cfd2ff; opacity: 0; animation: murmure 3s ease forwards; transition: color .3s; }
-#secret:hover, #secret:focus-visible { color: #ff6b6b; }
-@keyframes murmure { to { opacity: .35; } }
+#secret { display: block; margin: 18px auto -14px; padding: 6px 16px; font-size: 1rem; border: 1px solid rgba(207,210,255,.45); border-radius: 40px; color: #cfd2ff; opacity: 0; animation: murmure 3s ease forwards; transition: color .3s; }
+#secret:hover, #secret:focus-visible { color: #ff6b6b; border-color: #ff6b6b; }
+@keyframes murmure { to { opacity: .7; } }
 
 /* La signature cache un passage : aucun indice visible */
 .signature { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
