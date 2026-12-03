@@ -41,7 +41,7 @@ window.Lune = (() => {
     window.Son.effet("oui");
     const r = $("lune").getBoundingClientRect();
     window.Effets.explosion(r.left + r.width / 2, r.top + r.height / 2, 60);
-    setTimeout(() => $("lune-lettre").scrollIntoView({ behavior: "smooth", block: "nearest" }), 200);
+    setTimeout(() => $("lune-lettre").scrollIntoView({ behavior: "smooth", block: "start" }), 200);
   });
 
   return { monter };

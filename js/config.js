@@ -277,18 +277,21 @@ window.CONFIG = {
     }
   ],
 
-  /* ---------- LA LUNE (après les CAPTCHA) ----------
-     ✏️ Message provisoire : remplace-le par quelque chose de très personnel. */
+  /* ---------- LA LUNE (après les CAPTCHA) ---------- */
   lune: {
     invitation: "Lève les yeux... il y a quelque chose sur la Lune.",
     bouton: "Ouvrir le message de la Lune",
     titre: "Sous la même Lune",
     paragraphes: [
-      "Si tu lis ceci, c'est que tu es allée jusqu'au bout. Merci.",
-      "Peu importe la distance ou l'heure : quand tu regardes la Lune, dis-toi que je pense à toi.",
-      "(Ici viendra mon message le plus personnel.)"
+      "Morgane,",
+      "Je sais que je ne suis pas parfait, loin de là. J'ai mes défauts, mes maladresses et mes imperfections, mais depuis que je t'ai rencontrée, quelque chose a changé en moi. Je me sens mieux, plus heureux, et c'est en grande partie grâce à toi.",
+      "Tu es devenue cette personne avec qui j'ai envie de passer tout mon temps, celle qui, sans même le savoir, a bouleversé toutes les règles de ma vie. Tu es cette exception que je n'avais pas prévue, mais que je ne voudrais échanger contre rien au monde.",
+      "Je t'aime. Et si je le pouvais, je passerais chaque instant à tes côtés. J'aimerais pouvoir te prendre dans mes bras, glisser doucement ma main dans tes cheveux, et simplement te regarder t'endormir. Profiter de ces petits moments qui, à mes yeux, valent bien plus que tout le reste.",
+      "Je suis peut-être fou, mais si c'est le cas, alors laisse-moi être ton fou, aujourd'hui, demain et jusqu'à la fin. Parce que je peux te le dire sans hésiter : je suis fou de toi.",
+      "Et si je t'aime déjà plus qu'au premier jour, sache une chose : je t'aimerai encore davantage demain.",
+      "Parce que mon amour pour toi n'a pas de limite, et que chaque jour à tes côtés me donne une nouvelle raison de t'aimer."
     ],
-    signature: "Je t'aime, jusqu'à la Lune et retour ♡"
+    signature: "♡"
   },
 
   /* ---------- Écran final ---------- */
